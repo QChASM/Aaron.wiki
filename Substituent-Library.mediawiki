@@ -1,7 +1,10 @@
 ==Available Substituents==
 BF2
+
 CCH
+
 CF3
+
 CH2OH
 
 CHO
