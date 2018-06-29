@@ -4,7 +4,7 @@ AaronTools is a collection of Perl modules for automating computational quantum 
 AARON is a toolkit written using AaronTools for automating the geometry optimization of TS structures for organic and organometallic reactions using Gaussian09.
 
 =Setting Up AARON and AaronTools=
-(below, we assume you are using a BASH or related shell)
+(below, we assume you are using BASH or a related shell)
 
 1. Create a directory where you will keep the main files for AARON and AaronTools
  mkdir QChASM
