@@ -4,6 +4,8 @@
 * [[Introduction to AaronTools - Objects]]
 * [[Introduction to AARON - Screening Catalysts/Ligands]]
 * [[Introduction to AARON - Screening Substrates]]
+* [[Creating a New Ligand Type]]
+* [[Creating a New Substituent Type]]
 
 # Libraries
 * [[Ligand Library]]
