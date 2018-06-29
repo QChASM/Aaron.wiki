@@ -49,7 +49,6 @@ For instance, suppose this was a normal job submission script for your cluster f
      cp $chkfile.chk $PBS_O_WORKDIR/.
    done
  fi
- find . -maxdepth 1 -name "fort.*" -exec cp {} $PBS_O_WORKDIR/. \;
  exit
 
 Your template.job file would look like this:
@@ -73,7 +72,6 @@ Your template.job file would look like this:
      cp $chkfile.chk $PBS_O_WORKDIR/.
    done
  fi
- find . -maxdepth 1 -name "fort.*" -exec cp {} $PBS_O_WORKDIR/. \;
  exit
  &formula&
  $memory=$numprocs*2
