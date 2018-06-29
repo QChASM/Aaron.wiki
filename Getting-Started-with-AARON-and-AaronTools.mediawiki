@@ -6,14 +6,14 @@ AARON is a toolkit written using AaronTools for automating the geometry optimiza
 =Getting AARON and AaronTools=
 (below, we assume you are using a BASH or related shell)
 
-#Create a directory where you will keep the main files for AARON and AaronTools
+1. Create a directory where you will keep the main files for AARON and AaronTools
  mkdir QChASM
-#Define an environmental variable QCHASM, which will point to the directory you just created
+2. Define an environmental variable QCHASM, which will point to the directory you just created
  export QCHASM=/opt/QChASM
-#Change into $QCHASM
+3. Change into $QCHASM
  cd $QCHASM
-#Obtain AaronTools and AARON from GitHub
+4. Obtain AaronTools and AARON from GitHub
  git clone https://github.com/QChASM/Aaron.git
  git clone https://github.com/QChASM/AaronTools.git
-#Create template.job
+5. Create template.job
  XXX
