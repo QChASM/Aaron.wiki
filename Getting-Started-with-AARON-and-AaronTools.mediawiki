@@ -10,7 +10,8 @@ AARON is a toolkit written using AaronTools for automating the geometry optimiza
  mkdir QChASM
 2. Define an environmental variable QCHASM, which will point to the directory you just created
  export QCHASM=/home/swheele2/QChASM
-3. Define an environmental variable QUEUE_TYPE, which tells AaronTools which queuing software you cluster uses (PBS/Maui/Torque, Slurm, and LSF are currently supported)
+3. Define an environmental variable QUEUE_TYPE, which tells AaronTools which queuing software you cluster uses. 
+"PBS" (Maui/Torque), "Slurm", and "LSF" queue types are currently supported
  export QUEUE_TYPE=PBS
 4. Change into $QCHASM
  cd $QCHASM
