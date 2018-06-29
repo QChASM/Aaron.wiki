@@ -10,10 +10,74 @@ AARON is a toolkit written using AaronTools for automating the geometry optimiza
  mkdir QChASM
 2. Define an environmental variable QCHASM, which will point to the directory you just created
  export QCHASM=/home/swheele2/QChASM
-3. Change into $QCHASM
+3. Define an environmental variable QUEUE_TYPE, which tells AaronTools which queuing software you cluster uses (PBS/Maui/Torque, Slurm, and LSF are currently supported)
+ export QUEUE_TYPE=PBS
+4. Change into $QCHASM
  cd $QCHASM
-4. Obtain AaronTools and AARON from GitHub
+5. Obtain AaronTools and AARON from GitHub
  git clone https://github.com/QChASM/Aaron.git
  git clone https://github.com/QChASM/AaronTools.git
-5. Create template.job
- XXX
+6. Create template.job
+You need to create a file called template.job in the $QCHASM directory that contains a generic job submission script for your HPC cluster.
+AARON and AaronTools will use this generic job script to construct submission scripts for individual clusters
+
+The easiest way to do this is to build a job submission script for a normal Gaussian09 computation, and then make the following replacements:
+job name -> $jobname
+wall time (in hours) -> $walltime
+number of cores -> $numprocs
+XXFormula
+memory (in GB) -> $memory
+
+For instance, suppose this was a normal job submission script for your cluster for an input file called water.com (PBS/Maui/Torque in this case):
+ #PBS -S /bin/bash
+ #PBS -N water
+ #PBS -q wheeler_q
+ #PBS -l nodes=1:ppn=28:Intel
+ #PBS -l walltime=12:00:00
+ #PBS -l mem=56gb
+ module purge
+ module load gaussian/09-Intel-SSE4_2
+ export GAUSS_SCRDIR=/lscratch/$USER/$PBS_JOBID
+ trap "rm -r $GAUSS_SCRDIR" 0 1 2 3 9 13 14 15
+ mkdir -p $GAUSS_SCRDIR
+ . $g09root/g09/bsd/g09.profile
+ cd $GAUSS_SCRDIR
+ find $PBS_O_WORKDIR -maxdepth 1 -name "*.chk" -exec cp {} . \;
+ g09 -m="42GB" -p=28 $PBS_O_WORKDIR/water.com $PBS_O_WORKDIR/water.log
+ if [ -e *.chk ]; then
+   for chkfile in *.chk; do
+     cp $chkfile.chk $PBS_O_WORKDIR/.
+   done
+ fi
+ find . -maxdepth 1 -name "fort.*" -exec cp {} $PBS_O_WORKDIR/. \;
+ exit
+
+Your template.job file would look like this:
+ #PBS -S /bin/bash
+ #PBS -N $jobname
+ #PBS -q wheeler_q
+ #PBS -l nodes=1:ppn=$numprocs:Intel
+ #PBS -l walltime=$walltime:00:00
+ #PBS -l mem=$memorygb
+ module purge
+ module load gaussian/09-Intel-SSE4_2
+ export GAUSS_SCRDIR=/lscratch/$USER/$PBS_JOBID
+ trap "rm -r $GAUSS_SCRDIR" 0 1 2 3 9 13 14 15
+ mkdir -p $GAUSS_SCRDIR
+ . $g09root/g09/bsd/g09.profile
+ cd $GAUSS_SCRDIR
+ find $PBS_O_WORKDIR -maxdepth 1 -name "*.chk" -exec cp {} . \;
+ g09 -m="$G09memoryGB" -p=$numproc $PBS_O_WORKDIR/water.com $PBS_O_WORKDIR/water.log
+ if [ -e *.chk ]; then
+   for chkfile in *.chk; do
+     cp $chkfile.chk $PBS_O_WORKDIR/.
+   done
+ fi
+ find . -maxdepth 1 -name "fort.*" -exec cp {} $PBS_O_WORKDIR/. \;
+ exit
+ &formula&
+ $memory=$numprocs*2
+ $G09memory=$numprocs*1.5
+ &formula&
+
+
