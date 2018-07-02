@@ -110,7 +110,37 @@ To make sure everything is set up correctly and all required software is in plac
 ==7. Add AaronTools and AARON to your PATH==
  echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
  echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
-==8. Create $HOME/.aaronrc (Optional)==
+==8. Create $QCHASM/.aaronrc==
+Defaults for AARON can be found in $QCHASM/.aaronrc.
+This includes both default levels of theory but also job parameters such as default wall times and number of processors (cores).
+A typical .aaronrc file is as follows:
+ gen=/home/einsteinguan/bin/Aaron/TS_geoms/
+ Default
+     solvent=Dichloromethane
+     pcm=PCM
+     temperature=298
+     low_method=PM6
+     method=B97D
+     basis=3-21G
+     denfit=1
+     charge=0
+     mult=1
+     wall=12
+     n_procs=20
+The specifies the following defaults:
+ solvent: solvent (dichloromethane in this case)
+ solvent_model: solvent model (pcm in this case)
+ temperature: temperature at which thermodynamic quantities and selectivities are computed
+ low_method: method used for Step 1 optimizations
+ method: method used for Step 2-3 optimizations
+ basis: basis set for Step 2-3 optimizations
+ denfit: whether to use density fitting ('denfit' keyword)
+ charge: total molecular charge
+ mult: multiplicity
+ wall: walltime in hours
+ n_procs: number of processors/cores (all jobs run on a single node)
+
+==9. Create $HOME/.aaronrc (Optional)==
 While note required, we strongly recommend creating a file called .aaronrc in $HOME.
 This will allow you to specify your own default levels of theory and other job-related parameters (number of cores, etc), which allows for the simplication of AARON input files.
 
