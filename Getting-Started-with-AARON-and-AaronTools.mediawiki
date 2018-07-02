@@ -31,7 +31,7 @@ If group members wish to add their own custom ligands, TS libraries, etc., those
  cd $QCHASM
  git clone https://github.com/QChASM/Aaron.git
  git clone https://github.com/QChASM/AaronTools.git
-==5. Create template.job===
+==5. Create template.job==
 You need to create a file called template.job in the $QCHASM directory that contains a generic job submission script for your HPC cluster.
 AARON and AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
