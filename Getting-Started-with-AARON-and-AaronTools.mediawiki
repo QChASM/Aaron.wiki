@@ -35,9 +35,9 @@ If group members wish to add their own custom ligands, TS libraries, etc., those
 6. Create template.job
 
 You need to create a file called template.job in the $QCHASM directory that contains a generic job submission script for your HPC cluster.
-AARON and AaronTools will use this generic job script to construct submission scripts for individual clusters
+AARON and AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
-The easiest way to do this is to build a job submission script for a normal Gaussian09 computation, and then make the following replacements:
+The easiest way to do this is to generate a job submission script for a typical Gaussian09 computation and then make the following replacements:
 job name -> $jobname
 wall time (in hours) -> $walltime
 number of cores -> $numprocs
@@ -52,7 +52,7 @@ For example
 
 will compute the memory requested for the node ($memory) and the memory allotted to Gaussian09 ($G09memory) based on $numprocs
 
-For example, suppose this was a normal job submission script for your cluster for an input file called water.com (PBS/Maui/Torque in this case):
+For example, suppose this was a normal job submission script for your cluster for an input file called water.com (using Maui/Torque in this case):
  #PBS -S /bin/bash
  #PBS -N water
  #PBS -q wheeler_q
