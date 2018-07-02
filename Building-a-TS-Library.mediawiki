@@ -13,6 +13,26 @@ Note that even if a given configuration is relatively high in energy for a given
 
 '''Note 2: Put substrate atoms first, then the transition metal, then the catalyst/ligand atoms''' It is vital that all substrate atoms come first, then the metal center, then any ligand atoms.
 
-'''Note 3: All TS structures must be named tsxxx.xyz, and all intermediates minxxx.xyz''' Typically, xxx will be numbers (e.g. ts1.xyz, ts2.xyz, etc)
+'''Note 3: All TS structures must be named tsxxx, and all intermediates minxxx''' Typically, xxx will be numbers (e.g. ts1.xyz, ts2.xyz, etc)
 
-'''Note 4: 
+===Directory Structure===
+Personal TS libraries should be located in
+ $HOME/AARON_libs/TS_geoms
+Each reaction type should be a subdirectory of TS_geoms:
+ Heck_Allenylation
+ Hydrogenation
+Within a given reaction type, there should be a directory a given 'template', which is typically a family of catalysts/ligands.
+While AARON can replace a given ligand with another ligand type, you will often find faster TS convergence using templates for more similar ligands.
+For example, if you are screening over different substituted BINAP ligands, it would be best to have the TS library contain TS structures for an unsubstituted BINAP.
+ BINAP
+Within the template directory, you can have subdirectories specifying different stereoisomers or regioisomers:
+ R
+ S
+Within each of these are the structures corresponding to different configurations and relative orientations (i.e. tsxxx, minxxx):
+ ts1
+ ts2
+ ts3
+For a given tsxxx, you can include TS structures corresponding to different conformers (or just one conformer):
+ cf1.xyz
+ cf2.xyz
+See $QCHASM/Aaron/TS_geoms for examples.
