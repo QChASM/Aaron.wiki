@@ -111,8 +111,8 @@ To make sure everything is set up correctly and all required software is in plac
  echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
  echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
 ==8. Create $HOME/.aaronrc (Optional)==
-While note required, we recommend you create a file called .aaronrc in $HOME.
-This will allow you to specify commonly used levels of theory and other job-related parameters (number of cores, etc), which allows for the simplication of AARON input files.
+While note required, we strongly recommend creating a file called .aaronrc in $HOME.
+This will allow you to specify your own default levels of theory and other job-related parameters (number of cores, etc), which allows for the simplication of AARON input files.
 
 For instance, you can set default levels of theory and job parameters by putting the following in .aaronrc
  gen=/scratch/group/wheeler/basis
@@ -127,7 +127,7 @@ For instance, you can set default levels of theory and job parameters by putting
      mult=1
      wall=24
      n_procs=20
-You can also create levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following:
+You can also create custom levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following:
 
  TM_Default
      solvent=gas
