@@ -1,6 +1,6 @@
 =Overview=
 AaronTools has a number of ligands included in a built-in [[Ligand Library]].
-However, if you wish to screen custom ligands these can be easily added to your [[Personal Aaron Libary]].
+However, if you wish to screen custom ligands these can be easily added to your [[Personal Aaron Library]].
 
 =Adding Ligand to $HOME/AARON_libs/Ligands=
 XXX
