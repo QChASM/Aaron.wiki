@@ -22,18 +22,16 @@ As such, it requires the following:
 The preferred way to set up AARON and AaronTools is to have one central copy of both codes in a location accessible by all members of a research group.
 If group members wish to add their own custom ligands, TS libraries, etc., those are kept in $HOME/Aaron_libs
 
-2. Define an environmental variable QCHASM, which will point to the directory you just created
+==2. Define an environmental variable QCHASM, which will point to the directory you just created==
  export QCHASM=/home/group/wheeler/QChASM
-3. Define an environmental variable QUEUE_TYPE, which tells AaronTools which queuing software you cluster uses. 
+==3. Define an environmental variable QUEUE_TYPE, which tells AaronTools which queuing software your cluster uses.==
 "PBS" (Maui/Torque), "Slurm", and "LSF" queue types are currently supported
  export QUEUE_TYPE=PBS
-4. Change into $QCHASM
+==4. Change into $QCHASM and clone AaronTools and AARON from GitHub==
  cd $QCHASM
-5. Clone AaronTools and AARON from GitHub
  git clone https://github.com/QChASM/Aaron.git
  git clone https://github.com/QChASM/AaronTools.git
-6. Create template.job
-
+==5. Create template.job===
 You need to create a file called template.job in the $QCHASM directory that contains a generic job submission script for your HPC cluster.
 AARON and AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
@@ -101,6 +99,9 @@ Your template.job file would look like this:
  $memory=$numprocs*2
  $G09memory=$numprocs*1.5
  &formula&
-7. Run tests
-To make sure 
+==6. Run tests==
+To make sure everything is set up correctly and all required software is in place, you can run a series of quick tests
+ cd $QCHASM/tests
+ XXX
+
 
