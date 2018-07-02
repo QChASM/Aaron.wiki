@@ -7,8 +7,6 @@ XXX
 
 Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can use these in an AARON input file like you would any of the built-in ligands.
 
-If you would like others to use your ligands, they will need to be added to $QCHASM/AaronTools/Ligands.
-
 ==Ligand Naming==
 By default, AaronTools will search for ligands in the following order:
 #$HOME/AARON_libs/Ligands
