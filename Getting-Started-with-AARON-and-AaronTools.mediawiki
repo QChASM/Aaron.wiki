@@ -103,5 +103,6 @@ Your template.job file would look like this:
 To make sure everything is set up correctly and all required software is in place, you can run a series of quick tests
  cd $QCHASM/tests
  XXX
-
+==7. Add AaronTools to your PATH==
+ echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
 
