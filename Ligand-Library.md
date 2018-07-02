@@ -29,3 +29,5 @@ SEGPHOS
 squaramide-iPr
 
 squaramide
+
+New ligands can be easily added to your [[Personal Library]].  See [[Creating a New Ligand Type]].
