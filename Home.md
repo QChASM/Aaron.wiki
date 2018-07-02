@@ -1,10 +1,13 @@
 # Tutorials
+## Basic
 * [[Getting Started with AARON and AaronTools]]
-* [[Introduction to AaronTools - Command Line Scripts]]
-* [[Introduction to AaronTools - Objects]]
+* [[Creating a New Ligand Type]]
 * [[Introduction to AARON - Screening Catalysts/Ligands]]
 * [[Introduction to AARON - Screening Substrates]]
-* [[Creating a New Ligand Type]]
+* [[Introduction to AaronTools - Command Line Scripts]]
+
+## Advanced
+* [[Introduction to AaronTools - Objects]]
 * [[Creating a New Substituent Type]]
 
 # Libraries
