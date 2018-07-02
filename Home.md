@@ -2,12 +2,12 @@
 ## Basic
 * [[Getting Started with AARON and AaronTools]]
 * [[Creating a New Ligand Type]]
-* [[Introduction to AARON - Screening Catalysts/Ligands]]
-* [[Introduction to AARON - Screening Substrates]]
-* [[Introduction to AaronTools - Command Line Scripts]]
+* [[Introduction to AARON: Screening Catalysts/Ligands]]
+* [[Introduction to AARON: Screening Substrates]]
+* [[Introduction to AaronTools: Command Line Scripts]]
 
 ## Advanced
-* [[Introduction to AaronTools - Objects]]
+* [[Introduction to AaronTools: Objects]]
 * [[Creating a New Substituent Type]]
 
 # Libraries
