@@ -110,3 +110,35 @@ To make sure everything is set up correctly and all required software is in plac
 ==7. Add AaronTools and AARON to your PATH==
  echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
  echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
+==8. Create $HOME/.aaronrc (Optional)==
+While note required, we recommend you create a file called .aaronrc in $HOME.
+This will allow you to specify commonly used levels of theory and other job-related parameters (number of cores, etc), which allows for the simplication of AARON input files.
+
+For instance, you can set default levels of theory and job parameters by putting the following in .aaronrc
+ gen=/scratch/group/wheeler/basis
+ Default
+     solvent=gas
+     temperature=298
+     low_method=PM6
+     method=B97D
+     basis=6-31G
+     denfit=1
+     charge=0
+     mult=1
+     wall=24
+     n_procs=20
+You can also create levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following:
+
+ TM_Default
+     solvent=gas
+     temperature=298
+     low_method=PM6
+     method=M06
+     basis=tm lanl2dz
+     basis=6-31G
+     ecp=tm lanl2dz
+     denfit=1
+     charge=0
+     mult=1
+     wall=48
+     n_procs=20
