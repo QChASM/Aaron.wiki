@@ -1,0 +1,8 @@
+=Overview=
+The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
+
+This could be substituted analogs of a single ligand or different ligand scaffolds, or both.
+
+Below, we will cover the simplest case: making predictions of stereoselectivities for a Rh-catalyzed asymmetric hydrogenation for different substituted ligands.
+
+==AARON Input File==
