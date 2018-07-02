@@ -23,10 +23,12 @@ As such, it requires the following:
 The preferred way to set up AARON and AaronTools is to have one central copy of both codes in a location accessible by all members of a research group.
 If group members wish to add their own custom ligands, TS libraries, etc., those are kept in $HOME/Aaron_libs
 
-==2. Define an environmental variable QCHASM, which will point to the directory you just created==
+==2. Define an environmental variable QCHASM==
+This will point to the directory you just created
  echo 'export QCHASM=/home/group/wheeler/QChASM' >> ~/.bashrc
-==3. Define an environmental variable QUEUE_TYPE, which tells AaronTools which queuing software your cluster uses.==
-"PBS" (Maui/Torque), "Slurm", and "LSF" queue types are currently supported
+==3. Define an environmental variable QUEUE_TYPE==
+This tells AaronTools which queuing software your cluster uses.
+"PBS" (Maui/Torque), "Slurm", and "LSF" queue types are currently supported.
  echo 'export QUEUE_TYPE=PBS' >> ~/.bashrc
  source ~/.bashrc
 ==4. Change into $QCHASM and clone AaronTools and AARON from GitHub==
