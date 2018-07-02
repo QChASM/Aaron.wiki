@@ -16,6 +16,7 @@ As such, it requires the following:
 (below, we assume you are using BASH or a related shell)
 
 1. Create a directory where you will keep the main files for AARON and AaronTools
+ cd /home/group/wheeler
  mkdir QChASM
 
 The preferred way to set up AARON and AaronTools is to have one central copy of both codes in a location accessible by all members of a research group.
