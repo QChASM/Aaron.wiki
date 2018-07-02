@@ -15,7 +15,7 @@ As such, it requires the following:
 =Setting Up AARON and AaronTools=
 (below, we assume you are using BASH or a related shell)
 
-1. Create a directory where you will keep the main files for AARON and AaronTools
+==1. Create a directory where you will keep the main files for AARON and AaronTools==
  cd /home/group/wheeler
  mkdir QChASM
 
@@ -101,5 +101,6 @@ Your template.job file would look like this:
  $memory=$numprocs*2
  $G09memory=$numprocs*1.5
  &formula&
-
+7. Run tests
+To make sure 
 
