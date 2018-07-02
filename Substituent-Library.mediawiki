@@ -1,4 +1,7 @@
 ==Available Substituents==
+The following substituents are included in the built-in AaronTools Substituent Library ($QCHASM/AaronTools/Subs).
+See [[Creating New Substituent Types]] for adding new substituents to your personal substituent library
+
 BF2
 
 CCH
