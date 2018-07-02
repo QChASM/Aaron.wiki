@@ -4,8 +4,13 @@ AaronTools is a collection of Perl modules for automating computational quantum 
 AARON is a toolkit written using AaronTools for automating the geometry optimization of TS structures for organic and organometallic reactions using Gaussian09.
 
 =Requirements=
-AARON is a driver to run Gaussian09 on a high-performance computing (HPC) cluster with Maui/Torque, LSF, or Slurm queuing software.
-Each geometry optimization is run as a separate job on the queue.
+AARON is essentially a driver for running Gaussian09 on a high-performance computing (HPC) cluster.
+Each computation is run as a separate job on the queue.
+
+As such, it requires the following:
+#Gaussian09 (Gaussian16 support coming soon!)
+#Maui/Torque, LSF, or Slurm queuing software
+#Perl (reasonably recent version)
 
 =Setting Up AARON and AaronTools=
 (below, we assume you are using BASH or a related shell)
