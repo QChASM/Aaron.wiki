@@ -114,7 +114,7 @@ To make sure everything is set up correctly and all required software is in plac
 Defaults for AARON can be found in $QCHASM/.aaronrc.
 This includes both default levels of theory but also job parameters such as default wall times and number of processors (cores).
 A typical .aaronrc file is as follows:
- gen=/home/einsteinguan/bin/Aaron/TS_geoms/
+ gen=/home/group/wheeler/basis/
  Default
      solvent=Dichloromethane
      pcm=PCM
@@ -127,7 +127,9 @@ A typical .aaronrc file is as follows:
      mult=1
      wall=12
      n_procs=20
-The specifies the following defaults:
+The first line specifies the path to basis set files for 'gen' basis sets.
+
+The remainder specifies the following defaults for all jobs:
  solvent: solvent (dichloromethane in this case)
  solvent_model: solvent model (pcm in this case)
  temperature: temperature at which thermodynamic quantities and selectivities are computed
@@ -139,6 +141,8 @@ The specifies the following defaults:
  mult: multiplicity
  wall: walltime in hours
  n_procs: number of processors/cores (all jobs run on a single node)
+
+All of these defaults can be overridden by specifying the corresponding keyword in the AARON input file.
 
 ==9. Create $HOME/.aaronrc (Optional)==
 While note required, we strongly recommend creating a file called .aaronrc in $HOME.
