@@ -104,5 +104,5 @@ To make sure everything is set up correctly and all required software is in plac
  cd $QCHASM/tests
  XXX
 ==7. Add AaronTools and AARON to your PATH==
- echo 'export PATH=\$PATH:\$QCHASM/AaronTools/bin' >> ~/.bashrc
- echo 'export PATH=\$PATH:\$QCHASM/AARON/bin' >> ~/.bashrc
+ echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
+ echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
