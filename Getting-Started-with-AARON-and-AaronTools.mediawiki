@@ -15,7 +15,7 @@ AARON is a toolkit written using AaronTools for automating the geometry optimiza
  export QUEUE_TYPE=PBS
 4. Change into $QCHASM
  cd $QCHASM
-5. Obtain AaronTools and AARON from GitHub
+5. Clone AaronTools and AARON from GitHub
  git clone https://github.com/QChASM/Aaron.git
  git clone https://github.com/QChASM/AaronTools.git
 6. Create template.job
