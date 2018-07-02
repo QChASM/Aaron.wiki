@@ -161,7 +161,7 @@ For instance, you can set default levels of theory and job parameters by putting
      mult=1
      wall=24
      n_procs=20
-You can also create custom levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following:
+You can also create custom levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following to $HOME/.aaronrc:
 
  TM_Default
      solvent=gas
