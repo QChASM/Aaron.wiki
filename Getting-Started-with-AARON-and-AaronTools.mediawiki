@@ -11,7 +11,7 @@ As such, it requires the following:
 #Gaussian09 (Gaussian16 support coming soon!)
 #Maui/Torque, LSF, or Slurm queuing software
 #Perl (reasonably recent version)
-#Math::Vector::Real and Math::MatrixReal (available from CPAN)
+#Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
 #AaronTools
 
 =Setting Up AARON and AaronTools=
