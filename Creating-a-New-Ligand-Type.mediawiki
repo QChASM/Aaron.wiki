@@ -10,5 +10,5 @@ Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can use t
 ==Ligand Naming==
 By default, AaronTools will search for ligands in the following order:
 #$HOME/AARON_libs/Ligands
-#QCHASM/AaronTools/Ligands
+#$QCHASM/AaronTools/Ligands
 So, if you create a new ligand with the same name as one in the built-in AARON ligand library, you new ligand will be used rather than the built-in one.
