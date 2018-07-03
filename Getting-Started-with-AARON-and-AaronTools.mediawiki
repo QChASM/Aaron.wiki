@@ -11,6 +11,7 @@ As such, it requires the following:
 #Gaussian09 (Gaussian16 support coming soon!)
 #Maui/Torque, LSF, or Slurm queuing software
 #Perl (reasonably recent version)
+#Math::Vector::Real and Math::MatrixReal (available from CPAN)
 #AaronTools
 
 =Setting Up AARON and AaronTools=
@@ -31,11 +32,14 @@ This tells AaronTools which queuing software your cluster uses.
 "PBS" (Maui/Torque), "Slurm", and "LSF" queue types are currently supported.
  echo 'export QUEUE_TYPE=PBS' >> ~/.bashrc
  source ~/.bashrc
-==4. Change into $QCHASM and clone AaronTools and AARON from GitHub==
+==4. Define an environmental variable PERL_LIB==
+This points to the directory where Math::Vector::Real and Math::MatrixReal are installed
+ echo 'export PERL_LIB=/home/group/wheeler/Perl' >> ~/.bashrc
+==5. Change into $QCHASM and clone AaronTools and AARON from GitHub==
  cd $QCHASM
  git clone https://github.com/QChASM/Aaron.git
  git clone https://github.com/QChASM/AaronTools.git
-==5. Create template.job==
+==6. Create template.job==
 You need to create a file called template.job in the $QCHASM directory that contains a generic job submission script for your HPC cluster.
 AARON and AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
@@ -103,14 +107,14 @@ Your template.job file would look like this:
  $memory=$numprocs*2
  $G09memory=$numprocs*1.5
  &formula&
-==6. Run tests==
+==7. Run tests==
 To make sure everything is set up correctly and all required software is in place, you can run a series of quick tests
  cd $QCHASM/tests
  XXX
-==7. Add AaronTools and AARON to your PATH==
+==8. Add AaronTools and AARON to your PATH==
  echo 'export PATH=$PATH:$QCHASM/AaronTools/bin' >> ~/.bashrc
  echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
-==8. Create $QCHASM/.aaronrc==
+==9. Create $QCHASM/.aaronrc==
 Defaults for AARON can be found in $QCHASM/.aaronrc.
 This includes both default levels of theory but also job parameters such as default wall times and number of processors (cores).
 A typical .aaronrc file is as follows:
@@ -144,7 +148,7 @@ The remainder specifies the following defaults for all jobs:
 
 All of these defaults can be overridden by specifying the corresponding keyword in the AARON input file.
 
-==9. Create $HOME/.aaronrc (Optional)==
+==10. Create $HOME/.aaronrc (Optional)==
 While note required, we strongly recommend creating a file called .aaronrc in $HOME.
 This will allow you to specify your own default levels of theory and other job-related parameters (number of cores, etc), which allows for the simplication of AARON input files.
 
