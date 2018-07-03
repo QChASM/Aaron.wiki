@@ -1,9 +1,5 @@
 = Getting Started =
 
-Add the following to your ~/.bashrc
-
-<pre>export AARON=/path/to/your/Aaron/directory
-export PATH=$AARON/bin:$PATH</pre>
 The usage help for any script can be easily displayed on the command line, as seen in this example:
 
 <pre>
