@@ -194,7 +194,8 @@ Options:
 </pre>
 
 = Substitutions =
-Allowed substituents for replacement are listed in <code>$AARON/AaronTools/Subs/subs</code>.
+
+Allowed substituents for replacement or use as named targets (if supported, see below) are listed in <code>$QCHASM/AaronTools/Subs/subs</code>.
 
 == substitute ==
 
@@ -222,7 +223,7 @@ Options:
 
 == cat_substitute ==
 
-Similar to <code>substitute</code>, but specifically designed for catalyst geometries. The substitutions are once again specified in <code>target=substituent</code> pairs, and comma-separated lists of targets are allowed. Additionally, the target specified can either be an atom index or a named target. Named targets will replace ALL substituents of that type (e.g.: Me=iPr will replace all methyl groups detected with isopropyl groups). Named targets must be one of those listed in <code>$AARON/AaronTools/Subs/subs</code>. Relative ligand/substrate numbering (instead of the default absolute numbering) can be useful when running through various catalysts with the same ligand— the target numbering only has to be determined once.
+Similar to <code>substitute</code>, but specifically designed for catalyst geometries. The substitutions are once again specified in <code>target=substituent</code> pairs, and comma-separated lists of targets are allowed. Additionally, the target specified can either be an atom index or a named target. Named targets will replace ALL substituents of that type (e.g.: Me=iPr will replace all methyl groups detected with isopropyl groups). Relative ligand/substrate numbering (instead of the default absolute numbering) can be useful when running through various catalysts with the same ligand— the target numbering only has to be determined once.
 
 <pre>
 Usage:
@@ -255,7 +256,7 @@ Used to generate substituent combinations, outputting a file for each. The forma
 * <code>38,48=Me,OH</code> will produce only two files, one with methyl groups and one with hydroxyl groups. This version is useful when maintaining symmetry is required.
 * <code>Me=H,iPr,tBu Cl=F,Br,I</code> will produce nine files, replacing all detected methyl groups and all detected chloro groups with combinations of the substituents requested.
 
-As with cat_substitute above, named targets must be one of those listed in <code>$AARON/AaronTools/Subs/subs</code>. Additionally, relative ligand/substrate numbering is allowed.
+As with cat_substitute above, relative ligand/substrate numbering is allowed.
 
 <pre>
 Usage:
@@ -282,7 +283,7 @@ Options:
 
 == map_ligand ==
 
-Used to map a new ligand onto a reference catalyst structure. The ligand name specified should be found in the <code>AaronTools/Ligand</code> library (no need to put the <code>.xyz</code> extension). Multiple ligands can be specified.
+Used to map a new ligand onto a reference catalyst structure. The target ligand specified should be found in the <code>AaronTools/Ligand</code> library (no need to put the <code>.xyz</code> extension). Multiple ligands can be specified.
 
 <pre>
 Usage:
