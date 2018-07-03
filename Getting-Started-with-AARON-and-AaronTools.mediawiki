@@ -44,8 +44,11 @@ You need to create a file called template.job in the $QCHASM directory that cont
 AARON and AaronTools will use this generic job script to construct submission scripts for individual jobs.
 
 The easiest way to do this is to generate a job submission script for a typical Gaussian09 computation and then make the following replacements:
+
 job name -> $jobname
+
 wall time (in hours) -> $walltime
+
 number of cores -> $numprocs
 
 For parameters that depend on the number of processors, you can define a &forumula& section at the bottom of template.job
