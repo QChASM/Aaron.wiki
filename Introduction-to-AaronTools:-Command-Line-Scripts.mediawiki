@@ -7,4 +7,15 @@ These scripts can be used on the command-line or incorporated into other workflo
 
 ==Mapping a new ligand onto a previously computed structure==
 
-==Generating coordinates for substituted ligands from a previously computed structure==
+==Adding substituents to a simple geometry==
+
+==Adding substituents to a 'catalysis' object==
+If a set of coordinates has been generated following AaronTools conventions (substrate atoms, then metal center, then catalyst) then you have more power/flexibility in adding substituents.
+
+In this case, you can use cat_substitute to specify replacements on either the ligand or substrate (or both).
+
+XXX
+
+==Generating a library of substituted structures from a previously computed structure==
+
+==Aligning two structures based on the RMSD==
