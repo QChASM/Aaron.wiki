@@ -51,7 +51,7 @@ wall time (in hours) -> $walltime
 
 number of cores -> $numprocs
 
-For parameters that depend on the number of processors, you can define a &forumula& section at the bottom of template.job
+For parameters that depend on the number of processors (e.g. memory), you can define a &forumula& section at the bottom of template.job to compute these:
 
 For example
  &formula&
@@ -59,7 +59,7 @@ For example
  $G09memory=$numprocs*1.5
  &formula&
 
-will compute the memory requested for the node ($memory) and the memory allotted to Gaussian09 ($G09memory) based on $numprocs
+will determine the memory requested for the node ($memory) and the memory allotted to Gaussian09 ($G09memory) based on $numprocs
 
 For example, suppose this was a normal job submission script for your cluster for an input file called water.com (using Moab/Torque in this case):
  #PBS -S /bin/bash
