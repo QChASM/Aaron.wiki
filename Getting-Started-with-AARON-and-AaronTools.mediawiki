@@ -51,6 +51,8 @@ wall time (in hours) -> $walltime
 
 number of cores -> $numprocs
 
+'''Note''': AARON will not specify the number of cores or memory in the G09 input file, so the job submission script (template.job) must take care of this when it calls g09 via -p=XXX and -m=XXX.  See the example below. 
+
 For parameters that depend on the number of processors (e.g. memory), you can define a &forumula& section at the bottom of template.job to compute these:
 
 For example
