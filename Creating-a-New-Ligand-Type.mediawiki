@@ -5,7 +5,7 @@ However, if you wish to screen custom ligands these can be easily added to your 
 =Adding Ligand to $HOME/AARON_libs/Ligands=
 XXX
 
-Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can use these in an AARON input file like you would any of the built-in ligands.
+Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file as you would with any of the built-in ligands.
 
 ==Ligand Naming==
 By default, AaronTools will search for ligands in the following order:
