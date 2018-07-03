@@ -1,7 +1,5 @@
 =Overview=
-AaronTools is a collection of Perl modules for automating computational quantum chemistry workflows.
-
-AARON is a toolkit written using AaronTools for automating the geometry optimization of TS structures for organic and organometallic reactions using Gaussian09.
+This tutorial will walk you through setting up AaronTools and AARON on an HPC cluster.
 
 =Requirements for AARON=
 AARON is essentially a driver for running Gaussian09 on a high-performance computing (HPC) cluster.
