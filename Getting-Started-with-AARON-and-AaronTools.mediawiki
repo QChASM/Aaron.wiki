@@ -128,7 +128,7 @@ A typical .aaronrc file is as follows:
  gen=/home/group/wheeler/basis/
  Default
      solvent=Dichloromethane
-     pcm=PCM
+     solvent_model=PCM
      temperature=298
      low_method=PM6
      method=B97D
