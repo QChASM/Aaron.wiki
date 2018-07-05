@@ -14,6 +14,11 @@ As such, it requires the following:
 #Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
 #AaronTools
 
+If you only want to use AaronTools, you will at minimum need:
+#Perl (reasonably recent version)
+#Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
+#AaronTools
+
 =Setting Up AARON and AaronTools=
 (below, we assume you are using BASH or a related shell)
 
