@@ -5,16 +5,28 @@ These scripts can be used on the command-line or incorporated into other workflo
 =Examples=
 ==Extracting the geometry from a G09 output file==
 
-==Mapping a new ligand onto a previously computed structure==
-
 ==Adding substituents to a simple geometry==
 
+==Mapping a new ligand onto a previously computed structure==
+Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace the ligand with any ligand in the [[Ligand Library]].
+
+For example, suppose the following structure, which is a TS for a Rh-catalyzed hydrogenation of an enamide using an achiral ZDMP ligand from [REF], saved as ts1.xyz.
+
+The following will replace ZDMP with (R,R)-Me-BPE:
+ map_ligand ts1.xyz –l RR-Me-BPE –o ts2.xyz
+
+This will write the coordinates for the following structure as ts2.xyz:
+
 ==Adding substituents to a 'catalysis' object==
-If a set of coordinates has been generated following AaronTools conventions (substrate atoms, then metal center, then catalyst) then you have more power/flexibility in adding substituents.
+Starting from a set of coordinates following AaronTools conventions (substrate atoms, then metal center, then ligand), you can replace hydrogens or substituents with substituents found in the [[Substituent Library]].  If these substitutions occur on the ligand, you can either specify the atom number of the first atom of the substituent (the atom connected to the rest of the ligand) or by name.
 
-In this case, you can use cat_substitute to specify replacements on either the ligand or substrate (or both).
+For instance, starting with ts2.xyz from above, you can replace all methyl groups on the ligand with Ph:
+ cat_substitute ts2.xyz –l Me=Ph –o ts3.xyz
+This will result in the following structure being written to ts3.xyz
 
-XXX
+Alternatively, you could replace atoms hydrogens 7 and 8 of the substrate with Me groups:
+ cat_substitute ts2.xyz -s 7,8=Me -o ts4.xyz
+which will write the following structure to ts4.xyz
 
 ==Generating a library of substituted structures from a previously computed structure==
 
