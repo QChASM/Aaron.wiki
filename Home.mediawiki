@@ -6,8 +6,8 @@ The tutorials below will walk you through setting up AaronTools and AARON as wel
 
 If you need help or have questions/comments about AaronTools or AARON, please [mailto:catalysttrends@uga.edu contact us].
 
-# Tutorials
-## Basic
+=Tutorials=
+==Basic==
 * [[Getting Started with AARON and AaronTools]]
 * [[Building a TS Library]]
 * [[Creating a New Ligand Type]]
@@ -15,10 +15,10 @@ If you need help or have questions/comments about AaronTools or AARON, please [m
 * [[Introduction to AARON: Screening Substrates]]
 * [[Introduction to AaronTools: Command Line Scripts]]
 
-## Advanced
+==Advanced==
 * [[Introduction to AaronTools: Objects]]
 * [[Creating a New Substituent Type]]
 
-# Libraries
+=Libraries=
 * [[Ligand Library]]
 * [[Substituent Library]]
