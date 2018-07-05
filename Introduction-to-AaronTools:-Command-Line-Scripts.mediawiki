@@ -13,7 +13,7 @@ For example, suppose the following structure, which is a TS for a Rh-catalyzed h
 
 ![ts1](https://github.com/QChASM/Aaron/blob/master/images/ts1.png)
 
-https://github.com/QChASM/Aaron/blob/master/images/ts1.png
+[[https://github.com/QChASM/Aaron/raw/master/images/ts1.png]]
 
 [https://github.com/QChASM/Aaron/blob/master/images/ts1.png]
 
