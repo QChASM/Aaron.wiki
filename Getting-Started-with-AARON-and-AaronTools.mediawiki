@@ -36,10 +36,10 @@ This will point to the directory you just created
 This tells AaronTools which queuing software your cluster uses.
 "PBS" (Moab/Torque), "Slurm", and "LSF" queue types are currently supported.
  echo 'export QUEUE_TYPE=PBS' >> ~/.bashrc
- source ~/.bashrc
 ==4. Define an environmental variable PERL_LIB==
 This points to the directory where Math::Vector::Real and Math::MatrixReal are installed
  echo 'export PERL_LIB=/home/group/wheeler/Perl' >> ~/.bashrc
+ source ~/.bashrc
 ==5. Change into $QCHASM and clone AaronTools from GitHub==
  cd $QCHASM
  git clone https://github.com/QChASM/Aaron.git
