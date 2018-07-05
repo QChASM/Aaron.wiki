@@ -4,10 +4,10 @@ AARON is a toolkit written using AaronTools for automating the geometry optimiza
 
 The tutorials below will walk you through setting up AaronTools and AARON as well as routine AARON and AaronTools tasks.
 
-If you need help or have questions/comments about AaronTools or AARON, please contact us at [mailto:catalysttrends@uga.edu].
+If you need help or have questions/comments about AaronTools or AARON, please contact us at catalysttrends@uga.edu
 
-=Tutorials=
-==Basic==
+# Tutorials
+## Basic
 * [[Getting Started with AARON and AaronTools]]
 * [[Building a TS Library]]
 * [[Creating a New Ligand Type]]
@@ -15,10 +15,10 @@ If you need help or have questions/comments about AaronTools or AARON, please co
 * [[Introduction to AARON: Screening Substrates]]
 * [[Introduction to AaronTools: Command Line Scripts]]
 
-==Advanced==
+## Advanced
 * [[Introduction to AaronTools: Objects]]
 * [[Creating a New Substituent Type]]
 
-=Libraries=
+# Libraries
 * [[Ligand Library]]
 * [[Substituent Library]]
