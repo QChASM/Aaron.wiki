@@ -4,6 +4,8 @@ AARON is a toolkit written using AaronTools for automating the geometry optimiza
 
 The tutorials below will walk you through setting up AaronTools and AARON as well as routine AARON and AaronTools tasks.
 
+If you need help or have questions/comments about AaronTools or AARON, please [mailto:catalysttrends@uga.edu contact us].
+
 # Tutorials
 ## Basic
 * [[Getting Started with AARON and AaronTools]]
