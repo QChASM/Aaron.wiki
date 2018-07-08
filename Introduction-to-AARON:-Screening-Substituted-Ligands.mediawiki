@@ -3,11 +3,12 @@ The simplest and most common way to use AARON is to predict stereoselectivities 
 
 This could be substituted analogs of a single ligand or different ligand scaffolds, or both.
 
+==Making substitutions on existing ligands==
 Below, we will cover the simplest case using an existing TS library: making predictions of stereoselectivities for an organocatalyzed allylation reaction.
 
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.  We can make predictions for a substituted analog of this in which we've replaced hydrogens 27 and 28 with fluorine atoms:
 
-==AARON Input File==
+===AARON Input File===
  reaction_type=Allylation
  template=C2_symmetric
  lig1 27=F,28=F
