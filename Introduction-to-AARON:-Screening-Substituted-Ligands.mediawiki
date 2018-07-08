@@ -1,10 +1,10 @@
 =Overview=
 The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
 
-This could be substituted analogs of a single ligand or different ligand scaffolds, or both.
+This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (i.e. the built-in libraries in $QCHASM/Aaron/TS_geoms). See [[XXX]] for instructions on building your own TS library.
 
 ==Making substitutions on an existing ligand==
-First, will cover the simplest case using an existing TS library: making predictions of stereoselectivities for an organocatalyzed allylation reaction.
+First, let's consider the simple case using an existing TS library: making predictions of stereoselectivities for an organocatalyzed allylation reaction.
 
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.  We can make predictions for a substituted analog of this in which we've replaced hydrogens 27 and 28 with fluorine atoms.
 
