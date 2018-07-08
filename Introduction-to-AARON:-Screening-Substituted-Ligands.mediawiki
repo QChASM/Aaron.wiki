@@ -15,9 +15,11 @@ The structures in the TS library for this reaction are catalyzed by 2,2'-bipyrid
  Lig1: 27=F 28=F
  &
 
-This input file requests that we use the TS structures from $QCHASM/Aaron/TS_geoms/Allylation/C2_symmetric.
+This input file requests that we use the TS structures from 
+ $QCHASM/Aaron/TS_geoms/Allylation/C2_symmetric
 Because we don't specify any keywords concerning level of theory, etc. all of the defaults from $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc will be used.
 
-We then ask Aaron to run a single ligand (Lig1), namely that constructed by replacing atoms 27 and 28 of the ligand present in the TS structures in the library with F.  We can use any name we'd like to specify this ligand (i.e. Lig1, cat19, etc).
+We request that Aaron run a single ligand (Lig1), namely that constructed by replacing atoms 27 and 28 of the ligand from the TS library with F atoms.  Note that we can use any name we'd like to specify this ligand (i.e. Lig1, cat19, etc).
 
-You can then run 
+Save the above input file to example1.in and then run 
+ Aaron example1.in
