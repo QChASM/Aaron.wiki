@@ -11,4 +11,6 @@ The structures in the TS library for this reaction are catalyzed by 2,2'-bipyrid
 ===AARON Input File===
  reaction_type=Allylation
  template=C2_symmetric
- lig1 27=F,28=F
+ &Ligands
+ Lig1: 27=F 28=F
+ &
