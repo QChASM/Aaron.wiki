@@ -1,25 +1,50 @@
 =Overview=
 The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
 
-This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (i.e. the built-in libraries in $QCHASM/Aaron/TS_geoms). See [[XXX]] for instructions on building your own TS library.
+This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (i.e. the built-in libraries in $QCHASM/Aaron/TS_geoms). See [[Building a TS Library]] for instructions on building your own TS library.
 
 ==Making substitutions on an existing ligand==
-First, let's consider the simple case using an existing TS library: making predictions of stereoselectivities for an organocatalyzed allylation reaction.
+First, let's consider the simple case screening different substituted versions of the ligand/catalyst found in the TS library.  As an example, we use an organocatalyzed allylation reaction.
 
-The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.  We can make predictions for a substituted analog of this in which we've replaced hydrogens 27 and 28 with fluorine atoms.
+The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.  We'll make predictions for two substituted analogs of this in which we've replaced hydrogens 27 and 28 with F and iPr.
 
 ===AARON Input File===
  reaction_type=Allylation
  template=C2_symmetric
  &Ligands
  Lig1: 27=F 28=F
+ Lig1: 27=iPr 28=iPr
  &
 
 This input file requests that we use the TS structures from 
  $QCHASM/Aaron/TS_geoms/Allylation/C2_symmetric
 Because we don't specify any keywords concerning level of theory, etc. all of the defaults from $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc will be used.
 
-We request that Aaron run a single ligand (Lig1), namely that constructed by replacing atoms 27 and 28 of the ligand from the TS library with F atoms.  Note that we can use any name we'd like to specify this ligand (i.e. Lig1, cat19, etc).
+We request that Aaron computes all 10 TS structures (5 forming the R alcohol and five the S alcohol) found in the TS library for two ligands (Lig1 and Lig2)constructed by replacing atoms 27 and 28 of the ligand from the TS library with F and iPr substituents.  Note that we can use any name we'd like to specify these ligands (i.e. Lig19, cat19, etc).
 
 Save the above input file to example1.in and then run 
  Aaron example1.in
+
+AARON will first make a directory for each new ligand/catalyst and then in each one construct a directory tree mimicking that found in the TS library for this reaction:
+ R/
+   ts1/
+   ts2/
+   ts3/
+   ts4/
+   ts5/
+ S/
+   ts1/
+   ts2/
+   ts3/
+   ts4/
+   ts5/
+ 
+AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds.
+
+ [Example output]
+
+The input files and output files are named according to the ligand/catalyst name, stereoisomer, TS number, and the step number.
+
+For instance,
+ Lig1.R.ts1.1.com
+is the input file for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Lig1.
