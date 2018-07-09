@@ -8,6 +8,8 @@ AaronTools comes with a simple utility (libadd_ligand) that will extract the lig
 
 Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file as you would with any of the built-in ligands.
 
+'''Note''': libadd_ligand relies on your XYZ file following the AaronTools convention: substrate atoms, then transition metal center, then ligand.  It is a good idea to check the geometry of the new ligand in your personal library before you use it!
+
 ==Ligand Naming==
 By default, AaronTools will search for ligands in the following order:
 #$HOME/AARON_libs/Ligands
