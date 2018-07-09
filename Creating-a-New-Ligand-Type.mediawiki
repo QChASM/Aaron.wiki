@@ -1,9 +1,10 @@
 =Overview=
-AaronTools has a number of ligands included in a built-in [[Ligand Library]].
-However, if you wish to screen custom ligands these can be easily added to your [[Personal Aaron Library]].
+AaronTools has a limited number of ligands included in a built-in [[Ligand Library]].
+If you wish to screen custom ligands these can be easily added to your [[Personal Aaron Library]].
 
 =Adding Ligand to $HOME/AARON_libs/Ligands=
-XXX
+AaronTools comes with a simple utility (libadd_ligand) that will extract the ligand from a provided XYZ file and add it to your persona ligand library ($HOME/Aaron_libs/Ligs):
+ XXX
 
 Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file as you would with any of the built-in ligands.
 
