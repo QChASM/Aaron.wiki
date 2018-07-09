@@ -20,7 +20,16 @@ This input file requests that we use the TS structures from
  $QCHASM/Aaron/TS_geoms/Allylation/C2_symmetric
 Because we don't specify any keywords concerning level of theory, etc. all of the defaults from $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc will be used.
 
-We request that Aaron computes all 10 TS structures (5 forming the R alcohol and five the S alcohol) found in the TS library for two ligands (Lig1 and Lig2)constructed by replacing atoms 27 and 28 of the ligand from the TS library with F and iPr substituents.  Note that we can use any name we'd like to specify these ligands (i.e. Lig19, cat19, etc).
+To make this example go a little more quickly, let's change the basis set to 6-31G from the default def2TZVP:
+ reaction_type=Allylation
+ template=C2_symmetric
+ basis=6-31G
+ &Ligands
+ Lig1: 27=F 28=F
+ Lig1: 27=iPr 28=iPr
+ &
+
+Both input files above request that Aaron compute all 10 TS structures (5 forming the R alcohol and five the S alcohol) found in the TS library for two ligands (Lig1 and Lig2)constructed by replacing atoms 27 and 28 of the ligand from the TS library with F and iPr substituents.  Note that we can use any name we'd like to specify these ligands (i.e. Lig19, cat19, etc).
 
 Save the above input file to example1.in and then run 
  Aaron example1.in
