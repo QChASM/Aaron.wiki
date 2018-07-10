@@ -344,6 +344,47 @@ Options:
 </pre>
 
 == libadd_ligand ==
+Adds the ligand from the xyz file to the user's local ligand library. The xyz file must be formatted properly to allow for component detection by AaronTools (see [[Builing a TS Library]]).
+
+<pre>
+Usage:
+    libadd_ligand -n name file
+
+Options:
+    -n name, --name name
+        The name the ligand should be saved under (without the path or file
+        extention). If unsupplied, will simply print to STDOUT
+
+    -h, --help
+        Print this help message and exit
+</pre>
 
 == libadd_substituent ==
+Saves a new substituent to the user's local ligand library. The ''target'' atom should be ''the substituent atom'' that attaches to the rest of the structure. The ''avoid'' atom is the atom the substituent is attached to in ''the rest of the structure''.
 
+Conformer information must be supplied, specifically the number of conformers for that substituent and the angle of rotation between each conformer. For example, the built-in phenyl ligand produces two conformers, with the second rotated 90 degrees relative to the first. This would be called as <code> -c 2 90 </code> on the command line.
+
+<pre>
+Usage:
+    libadd_substituent [-n name] -t target -a avoid -c nconf rotangle
+    filename
+
+Options:
+    -t atom, --target atom
+        The index of the substituent atom connected to the rest of the
+        geometry
+
+    -a atom --avoid atom
+        The index of the atom that the substituent connects to
+
+    -c nconfs rotangle, -conf nconfs rotangle
+        The number of conformers and the rotation angle (in degrees) used to
+        generate each
+
+    -n name, --name name
+        The name the substituent should be saved under (without the path or
+        file extention). If unsupplied, will simply print to STDOUT
+
+    -h, --help
+        Print this help message and exit
+</pre>
