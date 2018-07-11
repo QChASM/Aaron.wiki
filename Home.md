@@ -2,20 +2,17 @@ AaronTools is a collection of Perl modules for automating computational quantum 
 
 AARON is a toolkit written using AaronTools for automating the geometry optimization of TS structures for organic and organometallic reactions using Gaussian09.
 
-The tutorials below will walk you through setting up AaronTools and AARON as well as routine AARON and AaronTools tasks.
+The tutorials below will walk you through setting up AARON as well as routine AARON tasks.
 
 If you need help or have questions/comments about AaronTools or AARON, please contact us at catalysttrends@uga.edu
 
 # Tutorials
-## Basic
 * [[Getting Started with AARON and AaronTools]]
 * [[Introduction to AARON: Screening Substituted Ligands]]
 * [[Introduction to AARON: Screening Substrates]]
 * [[Building a TS Library]]
 * [[Creating a New Ligand Type]]
 * [[Introduction to AaronTools: Command Line Scripts]]
-
-## Advanced
 * [[Introduction to AaronTools: Objects]]
 * [[Creating a New Substituent Type]]
 
