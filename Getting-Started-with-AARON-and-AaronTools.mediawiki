@@ -40,7 +40,7 @@ A typical .aaronrc file is as follows:
      temperature=298
      low_method=PM6
      method=B97D
-     basis=3-21G
+     basis=def2tzvp
      denfit=1
      charge=0
      mult=1
@@ -66,7 +66,7 @@ All of these defaults can be overridden by specifying the corresponding keyword 
 
 ==5. Create $HOME/.aaronrc (Optional)==
 While note required, we strongly recommend creating a file called .aaronrc in $HOME for each user.
-This will allow users to specify your own default levels of theory and other job-related parameters (number of cores, etc), which allows for the simplification of AARON input files.
+This will allow users to specify their own default levels of theory and other job-related parameters (number of cores, etc), which allows for the simplification of AARON input files.
 
 For instance, you can set default levels of theory and job parameters by putting the following in .aaronrc
  gen=/scratch/group/wheeler/basis
@@ -74,9 +74,9 @@ For instance, you can set default levels of theory and job parameters by putting
      solvent=gas
      temperature=298
      low_method=PM6
-     method=B97D
+     method=M062X
      basis=6-31G
-     denfit=1
+     denfit=0
      charge=0
      mult=1
      wall=24
