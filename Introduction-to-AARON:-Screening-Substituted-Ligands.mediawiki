@@ -23,6 +23,7 @@ We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we'
  reaction_type=Allylation
  template=NN-dioxide
  charge=1
+ method=b97d
  basis=6-31G
  &Ligands
  Cat1: 18=F 21=F
@@ -113,6 +114,8 @@ We'll run both the unsubstituted case and that with atoms at the 3,3'-positions 
 ===AARON Input File===
  reaction_type=Allylation
  template=NN-dioxide
+ method=b97d
+ basis=b97d
  charge=1
  &Ligands
  Cat1: 18=F 21=F
