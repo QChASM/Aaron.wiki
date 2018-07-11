@@ -87,4 +87,5 @@ The input files and output files are named according to the ligand/catalyst name
 
 For instance,
  Lig1.R.ts1.1.com
-is the input file for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Lig1.
+ Lig1.R.ts1.1.log
+are the input and output files for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Lig1.
