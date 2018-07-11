@@ -11,3 +11,5 @@ If you need help or have questions/comments about AaronTools or AARON, please co
 * [[Introduction to AARON: Screening Substituted Ligands]]
 * [[Introduction to AARON: Screening Substrates]]
 * [[Building a TS Library]]
+
+For information on AaronTools and the corresponding Ligand and Substituent libraries, see: [https://github.com/QChASM/AaronTools/wiki]
