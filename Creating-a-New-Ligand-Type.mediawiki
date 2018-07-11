@@ -2,7 +2,7 @@
 AaronTools has a limited number of ligands included in a built-in [[Ligand Library]].
 If you wish to screen custom ligands these can be easily added to your [[Personal Aaron Library]].
 
-=Adding Ligand to $HOME/AARON_libs/Ligands=
+=Adding Ligands to $HOME/AARON_libs/Ligands=
 AaronTools comes with a simple utility (libadd_ligand) that will extract the ligand from a provided XYZ file and add it to your persona ligand library ($HOME/Aaron_libs/Ligs).
 
 '''Note''': libadd_ligand relies on your XYZ file following the AaronTools convention: substrate atoms, then transition metal center, then ligand.  It is a good idea to check the geometry of the new ligand in your personal library before you use it!
