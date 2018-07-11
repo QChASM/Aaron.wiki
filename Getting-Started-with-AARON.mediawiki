@@ -24,7 +24,7 @@ Confirm that all AaronTools tests are passed before proceeding:
  ./test_full_install
 ==2. Clone AARON from GitHub==
  cd $QCHASM
- git clone https://github.com/QChASM/AaronTools.git
+ git clone https://github.com/QChASM/Aaron.git
 ==3. Add AARON to your PATH==
  echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
 ==4. Create $QCHASM/.aaronrc==
