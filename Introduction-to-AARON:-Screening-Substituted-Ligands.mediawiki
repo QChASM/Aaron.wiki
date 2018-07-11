@@ -83,6 +83,9 @@ Lig1: No data yet...
 Aaron will check status of all jobs after 300 seconds
  Sleeping...
 </pre>
+For the 'The following jobs are running:' section, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
+ Lig1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
+
 The input files and output files are named according to the ligand/catalyst name, stereoisomer, TS number, and the step number.
 
 For instance,
