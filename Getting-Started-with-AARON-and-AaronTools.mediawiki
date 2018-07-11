@@ -1,7 +1,7 @@
 =Overview=
 This tutorial will walk you through setting up AaronTools and AARON on an HPC cluster.
 
-(If you only want AaronTools, just skip steps #6 and 10 below)
+(If you only want to use AaronTools, see these directions)
 
 =Requirements for AARON=
 AARON is essentially a driver for running Gaussian09 on a high-performance computing (HPC) cluster.
