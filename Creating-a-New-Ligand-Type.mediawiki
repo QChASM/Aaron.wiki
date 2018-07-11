@@ -23,7 +23,7 @@ Once you have added new ligand(s) to $HOME/AARON_libs/Ligands, you can specify t
 ==Format for Ligand XYZ files==
 Ligand files are standard XYZ files with additional information provided in the comment line.
 
-For ligands that will bind metals, the only information required on the comment line is a list of 'key atoms', which are the atoms that bind the metal. These are given as a comma-separated list:
+For ligands that will bind metals, the ligand should be positioned such that the transition metal would be at the origin.  The only information required on the comment line is a list of 'key atoms', which are the atoms that bind the metal. These are specified by 'K:' followed by a comma-separated list of atom numbers:
  #atoms
  K:atom1,atom2;
  [coordinates]
