@@ -3,27 +3,47 @@ The simplest and most common way to use AARON is to predict stereoselectivities 
 
 This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (i.e. the built-in libraries in $QCHASM/Aaron/TS_geoms). See [[Building a TS Library]] for instructions on building your own TS library.
 
-==Making substitutions on an existing ligand==
-First, let's consider the simple case screening different substituted versions of the ligand/catalyst found in the TS library.  As an example, we use an organocatalyzed allylation reaction.
+For all of these examples, we'll use an organocatalyzed allylation reaction (see REF).
+This is a simple reaction with a single, well-defined elementary step that is stereocontrolling.
+The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.
+There are a total of 10 TS structures in the TS library: 5 leading to the (R)-alcohol and 5 leading to (S).
+These correspond to different arrangements of substrate/catalyst around the hexacoordinate silicon.
 
-The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.  We'll make predictions for two substituted analogs of this in which we've replaced hydrogens 27 and 28 with F and iPr.
+Here is a representative TS structure:
+[Images]
+
+==Example 1: Making substitutions on an existing ligand==
+First, let's consider the case screening different substituted versions of the ligand/catalyst found in the TS library.  
+
+We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced the 3,3'-hydrogens (XXX) with F and iPr.
+
+'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
 
 ===AARON Input File===
- XXX
+ reaction_type=Allylation
+ template=NN-dioxide
+ charge=1
+ basis=6-31G
+ &Ligands
+ Cat1: 18=F 21=F
+ &
+
+The reaction_type and template keywords are required.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc
 
 This input file requests that we use the TS structures from 
- $QCHASM/Aaron/TS_geoms/Allylation/C2_symmetric
-Because we don't specify any keywords concerning level of theory, etc. all of the defaults from $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc will be used.
+ $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide
 
-To make this example go a little more quickly, let's change the basis set to 6-31G from the default def2TZVP:
- XXX
+The only keywords are the charge and basis set.  
+We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.aaronrc is neutral (0).
+The basis set is changed to 6-31G (from the default def2TZVP) to make these examples run a little more quickly.
 
-Both input files above request that Aaron compute all 10 TS structures (5 forming the R alcohol and five the S alcohol) found in the TS library for two ligands (Lig1 and Lig2)constructed by replacing atoms 27 and 28 of the ligand from the TS library with F and iPr substituents.  Note that we can use any name we'd like to specify these ligands (i.e. Lig19, cat19, etc).
+Both input files above request that Aaron compute all 10 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms.
+Note that we can use any name we'd like to specify these ligands/catalysts (i.e. Lig19, cat19a, etc).
 
 Save the above input file to example1.in and then run 
  Aaron example1.in
 
-AARON will first make a directory for each new ligand/catalyst and then in each one construct a directory tree mimicking that found in the TS library for this reaction:
+AARON will first make a directory for Cat1 and then in each one construct a directory tree mimicking that found in the TS library for this reaction:
 <pre>
 R/
   ts1/
@@ -38,9 +58,7 @@ S/
   ts4/
   ts5/
 </pre> 
-AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds.
-
-Output:
+AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds:
 <pre>
 --------------------------------------------------------------------------------
 Status for all jobs...(Wed Jul 11 07:52:51 2018)
@@ -82,10 +100,28 @@ For instance,
  Lig1.R.ts1.1.log
 are the input and output files for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Lig1.
 
-==Mapping New Ligands==
+==Example 2: Mapping New Ligands==
 Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
 
 We'll replace the bipyridine-N,N'-dioxide found in the TS library with a biisoquinoline-N,N'-dioxide.
 We'll run both the unsubstituted case and that with atoms at the 3,3'-positions (atoms 
 
 ===AARON Input File===
+
+==Example 3: Screening new Ligands over multiple substrates==
+
+===AARON Input File===
+ reaction_type=Allylation
+ template=NN-dioxide
+ charge=1
+ &Ligands
+ Cat1: 18=F 21=F
+ Cat2: ligand=bi-isoquinoline-NN-dioxide
+ &
+ &Substrates
+ Sub1: 14=CN
+ &
+
+In this case, we are making predictions for two catalysts and '''two substrates'''.  The first substrate is that contained in the TS library, which is run by default.  AARON will also compute all TS structures for substrate 'Sub1' constructed by replacing atom 14 of the substrate with CN.  Note that it will not actually start running calculations for the 'new' substrate until the structures for the original substrate have been optimized--these structures are then used as the templates for the new substrate.
+
+The final results should be as follows:
