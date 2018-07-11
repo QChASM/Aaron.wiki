@@ -6,7 +6,7 @@ The tutorials below will walk you through setting up AaronTools and AARON as wel
 
 If you need help or have questions/comments about AaronTools or AARON, please contact us at catalysttrends@uga.edu
 
-# Tutorials
+=Tutorials=
 * [[Getting Started with AARON]]
 * [[Introduction to AARON: Screening Substituted Ligands]]
 * [[Introduction to AARON: Screening Substrates]]
