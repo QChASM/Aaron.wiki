@@ -9,7 +9,7 @@ AaronTools comes with a simple utility (libadd_ligand) that will extract the lig
 
 To add a new ligand:
 #Start with an XYZ file containing your ligand bound to a metal and at least one other non-metal atom (file.xyz)
-#Order the atoms such that the ligand occurs after the metal, which occurs after at least one atom
+#Order the atoms such that the ligand occurs after the metal, which occurs after at least one non-ligand atom
 #Run
  libadd_ligand file.xyz -n NAME
 
@@ -17,6 +17,8 @@ This will extract the ligand from file.xyz and add the properly formatted file t
  $HOME/Aaron_libs/Ligands
 
 Once you have added new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file or in map_ligand as you would with any of the built-in ligands.
+
+'''Note''': Currently, AaronTools does not support ligands that contain metals (e.g. DPPF).
 
 ==Format for Ligand XYZ files==
 Ligand files are standard XYZ files with additional information provided in the comment line.
