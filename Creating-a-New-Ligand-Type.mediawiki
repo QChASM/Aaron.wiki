@@ -3,12 +3,28 @@ AaronTools has a limited number of ligands included in a built-in [[Ligand Libra
 If you wish to screen custom ligands these can be easily added to your [[Personal Aaron Library]].
 
 =Adding Ligand to $HOME/AARON_libs/Ligands=
-AaronTools comes with a simple utility (libadd_ligand) that will extract the ligand from a provided XYZ file and add it to your persona ligand library ($HOME/Aaron_libs/Ligs):
- XXX
-
-Once you have added the new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file as you would with any of the built-in ligands.
+AaronTools comes with a simple utility (libadd_ligand) that will extract the ligand from a provided XYZ file and add it to your persona ligand library ($HOME/Aaron_libs/Ligs).
 
 '''Note''': libadd_ligand relies on your XYZ file following the AaronTools convention: substrate atoms, then transition metal center, then ligand.  It is a good idea to check the geometry of the new ligand in your personal library before you use it!
+
+To add a new ligand:
+#Start with an XYZ file containing your ligand bound to a metal and at least one other non-metal atom (file.xyz)
+#Order the atoms such that the ligand occurs after the metal, which occurs after at least one atom
+#Run
+ libadd_ligand file.xyz -n NAME
+
+This will extract the ligand from file.xyz and add the properly formatted file to 
+ $HOME/Aaron_libs/Ligands
+
+Once you have added new ligand(s) to $HOME/AARON_libs/Ligands, you can specify these in an AARON input file or in map_ligand as you would with any of the built-in ligands.
+
+==Format for Ligand XYZ files==
+Ligand files are standard XYZ files with additional information provided in the comment line.
+
+For ligands that will bind metals, the only information required on the comment line is a list of 'key atoms', which are the atoms that bind the metal. These are given as a comma-separated list:
+ #atoms
+ K:atom1,atom2;
+ [coordinates]
 
 ==Ligand Naming==
 By default, AaronTools will search for ligands in the following order:
