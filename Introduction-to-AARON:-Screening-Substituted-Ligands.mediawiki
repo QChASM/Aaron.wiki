@@ -9,25 +9,14 @@ First, let's consider the simple case screening different substituted versions o
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.  We'll make predictions for two substituted analogs of this in which we've replaced hydrogens 27 and 28 with F and iPr.
 
 ===AARON Input File===
- reaction_type=Allylation
- template=NN-dioxide
- &Ligands
- Lig1: 27=F 28=F
- Lig1: 27=iPr 28=iPr
- &
+ XXX
 
 This input file requests that we use the TS structures from 
  $QCHASM/Aaron/TS_geoms/Allylation/C2_symmetric
 Because we don't specify any keywords concerning level of theory, etc. all of the defaults from $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc will be used.
 
 To make this example go a little more quickly, let's change the basis set to 6-31G from the default def2TZVP:
- reaction_type=Allylation
- template=C2_symmetric
- basis=6-31G
- &Ligands
- Lig1: 27=F 28=F
- Lig1: 27=iPr 28=iPr
- &
+ XXX
 
 Both input files above request that Aaron compute all 10 TS structures (5 forming the R alcohol and five the S alcohol) found in the TS library for two ligands (Lig1 and Lig2)constructed by replacing atoms 27 and 28 of the ligand from the TS library with F and iPr substituents.  Note that we can use any name we'd like to specify these ligands (i.e. Lig19, cat19, etc).
 
@@ -92,3 +81,11 @@ For instance,
  Lig1.R.ts1.1.com
  Lig1.R.ts1.1.log
 are the input and output files for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Lig1.
+
+==Mapping New Ligands==
+Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
+
+We'll replace the bipyridine-N,N'-dioxide found in the TS library with a biisoquinoline-N,N'-dioxide.
+We'll run both the unsubstituted case and that with atoms at the 3,3'-positions (atoms 
+
+===AARON Input File===
