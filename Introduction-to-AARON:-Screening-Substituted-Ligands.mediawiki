@@ -50,7 +50,35 @@ AARON will first make a directory for each new ligand/catalyst and then in each 
  
 AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds.
 
- [Example output]
+ ================================================================================
+ Status for all jobs...(Wed Jul 11 07:52:51 2018)
+ --------------------------------------------------------------------------------
+ Status for Lig1 jobs......
+ 
+ The following jobs are running:
+  Lig1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
+  Lig1/R/ts2 step 2 attempt 1 cycle 1. Progress: 0.029824/NO, 0.001444/NO, 0.128929/NO, 0.000343/NO
+ 
+ The following jobs are pending:
+  Lig1/R/ts3 step 2 attempt 1: No msg recorded
+  Lig1/R/ts4 step 2 attempt 1: No msg recorded
+  Lig1/R/ts5 step 2 attempt 1: No msg recorded
+  Lig1/S/ts1 step 2 attempt 1: No msg recorded
+  Lig1/S/ts2 step 2 attempt 1: No msg recorded
+  Lig1/S/ts3 step 2 attempt 1: No msg recorded
+  Lig1/S/ts4 step 2 attempt 1: No msg recorded
+  Lig1/S/ts5 step 2 attempt 1: No msg recorded 
+ 
+ 
+ ==========================================================================================
+ Thermochemical data so far for Lig1:
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
+ Lig1: No data yet...
+ ~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+ 
+ ==========================================================================================
+ Aaron will check status of all jobs after 300 seconds
+  Sleeping...
 
 The input files and output files are named according to the ligand/catalyst name, stereoisomer, TS number, and the step number.
 
