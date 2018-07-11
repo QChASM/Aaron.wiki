@@ -18,8 +18,12 @@ As such, it requires the following:
 (below, we assume you are using BASH or a related shell)
 
 ==1. Complete a Full Install of AaronTools==
-Follow these directions for a full install of AaronTools:
-[https://github.com/QChASM/AaronTools/wiki]
+Follow these directions for a '''full install''' of AaronTools:
+[https://github.com/QChASM/AaronTools/wiki/Setting-up-AaronTools]
+
+Make sure all AaronTools tests are passed before proceeding:
+ cd $QCHASM/AaronTools/tests
+ ./test_full_install
 ==2. Clone AARON from GitHub==
  cd $QCHASM
  git clone https://github.com/QChASM/AaronTools.git
