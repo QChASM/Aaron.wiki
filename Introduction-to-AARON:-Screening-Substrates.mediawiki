@@ -5,3 +5,24 @@ This can be done for any substrate that can be formed by performing substitution
 As an example, below we screen XXX for XXX across 3 different substrates.
 
 ==AARON Input File==
+To screen substrates, you need to specify '''at least one ligand'''.
+This ligand can be just the ligand present in the TS library ('None') or some new ligand or substituted ligand.
+
+For example, we can compute all TS structures for the reaction below across two substrates constructed by substituting atom 25 with tBu and iPr:
+<pre>
+reaction_type=Ir-Indole
+template=CH3
+solvent=gas
+method=M06
+ecp=Ir lanl2dz
+basis=Ir lanl2dz
+basis=C H O N 6-31G(d,p)
+charge=1
+&Ligands
+Lig1: None
+&
+&Substrates
+Sub1: 25=tBu
+Sub2: 25=iPr
+&
+</pre>
