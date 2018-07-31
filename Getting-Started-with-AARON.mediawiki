@@ -2,11 +2,11 @@
 This tutorial will walk you through setting up AARON on an HPC cluster.
 
 =Requirements for AARON=
-AARON is essentially a driver for running Gaussian09 on a high-performance computing (HPC) cluster.
+AARON is essentially a driver for running Gaussian on a high-performance computing (HPC) cluster.
 Each computation is run as a separate job on the queue.
 
 As such, it requires the following:
-#Gaussian09 (Gaussian16 support coming soon!)
+#Gaussian09 or Gaussian16
 #Moab/Torque (PBS), LSF, or Slurm queuing software
 #Perl (reasonably recent version)
 #Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
