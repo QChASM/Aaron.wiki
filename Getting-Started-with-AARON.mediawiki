@@ -44,6 +44,8 @@ A typical .aaronrc file is as follows:
      mult=1
      wall=12
      n_procs=20
+     short_wall=2
+     short_procs=2
 The first line specifies the path to basis set files for 'gen' basis sets.
 Even if you don't plan to use gen basis sets, just put some path here.
 
@@ -59,6 +61,8 @@ The remaining keywords specify the following defaults for all jobs:
  mult: multiplicity
  wall: walltime in hours
  n_procs: number of processors/cores (all jobs run on a single node)
+ short_wall: walltime in hours for step1 (quick semi-empirical optimization)
+ short_procs: number of processors/cores for step1
 
 All of these defaults can be overridden by specifying the corresponding keyword in the AARON input file or by creating .aaronrc in $HOME (see below).
 
@@ -79,6 +83,8 @@ For instance, you can set default levels of theory and job parameters by putting
      mult=1
      wall=24
      n_procs=20
+     short_wall=2
+     short_procs=2
 You can also create custom levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following to the end of $HOME/.aaronrc:
 
  TM_Default
@@ -94,3 +100,5 @@ You can also create custom levels of theory that are commonly used.  For example
      mult=1
      wall=48
      n_procs=20
+     short_wall=2
+     short_procs=2
