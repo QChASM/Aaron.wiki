@@ -8,7 +8,7 @@ This is a simple reaction with a single, well-defined elementary step that is st
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.
 There are a total of 10 TS structures in the TS library: 5 leading to the (R)-alcohol and 5 leading to (S).
 These correspond to different arrangements of substrate/catalyst around the hexacoordinate silicon.
-However, for these examples we will compute only the lowest-lying TS structure for each stereoisomer to speed up the examples.
+However, for these examples we will compute only the two lowest-lying TS structures for each stereoisomer to speed up the examples.
 For real applications, it is advisable to compute all of the TS structures in the TS library.
 
 Here is a representative TS structure:
@@ -19,47 +19,47 @@ First, let's consider the case screening different substituted versions of the l
 
 We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced the 3,3'-hydrogens (XXX) with F and iPr.
 
-'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
+To see the atom numbers, use any visualization software to look at the XYZ files in 
+ $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide_example
+
+'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means that if you are adding a new ligand to a TS geometry (see below), you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
 
 ===AARON Input File===
  reaction_type=Allylation
- template=NN-dioxide
+ template=NN-dioxide_example
  charge=1
  method=b97d
+ denfit=true
  basis=6-31G
  &Ligands
  Cat1: 18=F 21=F
+ Cat2: 18=iPr 21=iPr
  &
 
-The reaction_type and template keywords are required.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc
+The reaction_type and template keywords are required, as is the 'Ligands' section.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc
 
 This input file requests that we use the TS structures from 
- $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide
+ $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide_example
 
-The only keywords are the charge and basis set.  
+The only keywords are the charge, denfit, method, and basis set.  
 We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.aaronrc is neutral (0).
-The basis set is changed to 6-31G (from the default def2TZVP) to make these examples run a little more quickly.
+The basis set is set to 6-31G to make these examples run a little more quickly.
+We use B97D with density fitting (denfit=true).
 
-Both input files above request that Aaron compute all 10 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms.
+The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms and catalyst Cat2 by adding iPr groups.
 Note that we can use any name we'd like to specify these ligands/catalysts (i.e. Lig19, cat19a, etc).
 
 Save the above input file to example1.in and then run 
  Aaron example1.in
 
-AARON will first make a directory for Cat1 and then in each one construct a directory tree mimicking that found in the TS library for this reaction:
+AARON will first make directories for Cat1 and Cat2 then in each one construct a directory tree mimicking that found in the TS library for this reaction:
 <pre>
 R/
-  ts1/
   ts2/
   ts3/
-  ts4/
-  ts5/
 S/
-  ts1/
   ts2/
   ts3/
-  ts4/
-  ts5/
 </pre> 
 AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds:
 <pre>
