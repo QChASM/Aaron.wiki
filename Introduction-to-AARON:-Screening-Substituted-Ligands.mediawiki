@@ -3,11 +3,13 @@ The simplest and most common way to use AARON is to predict stereoselectivities 
 
 This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (i.e. the built-in libraries in $QCHASM/Aaron/TS_geoms). See [[Building a TS Library]] for instructions on building your own TS library.
 
-For all of these examples, we'll use an organocatalyzed allylation reaction (see REF).
+For all of these examples, we'll use a simplified version of an organocatalyzed allylation reaction (see REF).
 This is a simple reaction with a single, well-defined elementary step that is stereocontrolling.
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.
 There are a total of 10 TS structures in the TS library: 5 leading to the (R)-alcohol and 5 leading to (S).
 These correspond to different arrangements of substrate/catalyst around the hexacoordinate silicon.
+However, for these examples we will compute only the lowest-lying TS structure for each stereoisomer to speed up the examples.
+For real applications, it is advisable to compute all of the TS structures in the TS library.
 
 Here is a representative TS structure:
 [Images]
