@@ -7,7 +7,7 @@ Each computation is run as a separate job on the queue.
 
 As such, it requires the following:
 #Gaussian09 or Gaussian16
-#Moab/Torque (PBS), LSF, or Slurm queuing software
+#Moab/Torque (PBS), LSF, or Slurm queuing software (If you would like to use Aaron on a cluster with another queuing system, please contact us at catalysttrends@uga.edu)
 #Perl (reasonably recent version)
 #Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
 #AaronTools
