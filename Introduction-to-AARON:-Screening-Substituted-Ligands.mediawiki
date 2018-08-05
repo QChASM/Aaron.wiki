@@ -96,15 +96,29 @@ The following jobs have not been started and are awaiting other jobs to finish:
 Aaron will check status of all jobs after 300 seconds
  Sleeping...
 </pre>
-For the 'The following jobs are running:' section, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
- Lig1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
+AARON lists running, pending, and finished jobs for each catalyst/ligand (above, all jobs are pending).
+For Cat1, all four TS structures have advanced to Step 2.
+For Cat2, the initial conformation (Cf1) of the four TS structures are awaiting Step 1.
+The other conformations (Cf2, Cf3, etc., which correspond to different combinations of rotamers of the two Ph groups) are awaiting the completion of the Cf1 optimizations (AARON performs a hierarchical search of conformations of rotatable substituents).
 
-The input files and output files are named according to the ligand/catalyst name, stereoisomer, TS number, and the step number.
+When there are running jobs, 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
+ Cat1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
+
+If you wish to examine any particular input (.com) or output (.log) file, these can be readily located within the directory structure built by AARON.
+These files are named according to the ligand/catalyst name, stereoisomer, TS number, and the step number.
 
 For instance,
- Lig1.R.ts1.1.com
- Lig1.R.ts1.1.log
-are the input and output files for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Lig1.
+ Cat1.R.ts1.1.com
+ Cat1.R.ts1.1.log
+are the input and output files for Step 1 (a quick semi-empirical optimization of the newly-added substituents) for TS1(R) for Cat1.
+
+AARON will automatically check the status of all jobs every 5 minutes (by default).
+If a job has completed, it will automatically be advanced to the next Step.
+If any problems are detected with a job (an error in the output file, a structure in which connectivity has changed, etc.) AARON will attempt to fix the problem and will re-submit a new job automatically.
+
+In this way, AARON minimizes wasted CPU time, since problems with optimizations are detected and corrected within 5 minutes.
+
+After each 5 minute update, AARON will print relative and absolute energies, enthalpies, etc. for any completed optimizations to a '_thermo' file (e.g. example1_thermo.dat).
 
 ==Example 2: Mapping New Ligands==
 Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
