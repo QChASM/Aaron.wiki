@@ -61,35 +61,68 @@ S/
 </pre> 
 AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds:
 <pre>
+================================================================================
+Status for all jobs...(Sun Aug  5 15:33:10 2018)
 --------------------------------------------------------------------------------
-Status for all jobs...(Wed Jul 11 07:52:51 2018)
---------------------------------------------------------------------------------
-Status for Lig1 jobs......
-
-The following jobs are running:
- Lig1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
- Lig1/R/ts2 step 2 attempt 1 cycle 1. Progress: 0.029824/NO, 0.001444/NO, 0.128929/NO, 0.000343/NO
+Status for Cat1 jobs......
 
 The following jobs are pending:
- Lig1/R/ts3 step 2 attempt 1: No msg recorded
- Lig1/R/ts4 step 2 attempt 1: No msg recorded
- Lig1/R/ts5 step 2 attempt 1: No msg recorded
- Lig1/S/ts1 step 2 attempt 1: No msg recorded
- Lig1/S/ts2 step 2 attempt 1: No msg recorded
- Lig1/S/ts3 step 2 attempt 1: No msg recorded
- Lig1/S/ts4 step 2 attempt 1: No msg recorded
- Lig1/S/ts5 step 2 attempt 1: No msg recorded 
+ Cat1/R/ts1 step 2 attempt 1: No msg recorded
+ Cat1/R/ts2 step 2 attempt 1: No msg recorded
+ Cat1/R/ts3 step 2 attempt 1: No msg recorded
+ Cat1/R/ts4 step 2 attempt 1: No msg recorded
+ Cat1/R/ts5 step 2 attempt 1: No msg recorded
+ Cat1/S/ts1 step 2 attempt 1: No msg recorded
+ Cat1/S/ts2 step 2 attempt 1: No msg recorded
+ Cat1/S/ts3 step 2 attempt 1: No msg recorded
+ Cat1/S/ts4 step 2 attempt 1: No msg recorded
+ Cat1/S/ts5 step 2 attempt 1: No msg recorded
+--------------------------------------------------------------------------------
+Status for Cat2 jobs......
 
+The following jobs are pending:
+ Cat2/R/ts2/Cf1 step 1 attempt 1: No msg recorded
+ Cat2/S/ts1/Cf1 step 1 attempt 1: No msg recorded
+ Cat2/S/ts2/Cf1 step 1 attempt 1: No msg recorded
+ Cat2/S/ts3/Cf1 step 1 attempt 1: No msg recorded
 
-------------------------------------------------------------------------------------------
-Thermochemical data so far for Lig1:
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~
-Lig1: No data yet...
-~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~~ 
+The following jobs have not been started and are awaiting other jobs to finish:
+ Cat2/R/ts2/Cf7
+ Cat2/R/ts2/Cf8
+ Cat2/R/ts2/Cf6
+ Cat2/R/ts2/Cf3
+ Cat2/R/ts2/Cf5
+ Cat2/R/ts2/Cf4
+ Cat2/R/ts2/Cf2
+ Cat2/R/ts2/Cf9
+ Cat2/S/ts1/Cf7
+ Cat2/S/ts1/Cf8
+ Cat2/S/ts1/Cf6
+ Cat2/S/ts1/Cf3
+ Cat2/S/ts1/Cf5
+ Cat2/S/ts1/Cf4
+ Cat2/S/ts1/Cf2
+ Cat2/S/ts1/Cf9
+ Cat2/S/ts2/Cf7
+ Cat2/S/ts2/Cf8
+ Cat2/S/ts2/Cf6
+ Cat2/S/ts2/Cf3
+ Cat2/S/ts2/Cf5
+ Cat2/S/ts2/Cf4
+ Cat2/S/ts2/Cf2
+ Cat2/S/ts2/Cf9
+ Cat2/S/ts3/Cf7
+ Cat2/S/ts3/Cf8
+ Cat2/S/ts3/Cf6
+ Cat2/S/ts3/Cf3
+ Cat2/S/ts3/Cf5
+ Cat2/S/ts3/Cf4
+ Cat2/S/ts3/Cf2
+ Cat2/S/ts3/Cf9
 
-------------------------------------------------------------------------------------------
 Aaron will check status of all jobs after 300 seconds
  Sleeping...
+
 </pre>
 For the 'The following jobs are running:' section, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
  Lig1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
