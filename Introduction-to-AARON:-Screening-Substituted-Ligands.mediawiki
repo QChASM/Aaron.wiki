@@ -1,29 +1,27 @@
 =Overview=
 The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
 
-This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (i.e. the built-in libraries in $QCHASM/Aaron/TS_geoms). See [[Building a TS Library]] for instructions on building your own TS library.
+This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (see [http://catalysttrends.org/Aaron/ts_library.php TS Library]). See [[Building a TS Library]] for instructions on building your own TS library.
 
 For all of these examples, we'll use a simplified version of an organocatalyzed allylation reaction (see REF).
 This is a simple reaction with a single, well-defined elementary step that is stereocontrolling.
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.
 There are a total of 10 TS structures in the TS library: 5 leading to the (R)-alcohol and 5 leading to (S).
 These correspond to different arrangements of substrate/catalyst around the hexacoordinate silicon.
-However, for these examples we will compute only the two lowest-lying TS structures for each stereoisomer to speed up the examples.
+However, for these examples we will compute only the four lowest-lying TS structures (R/ts2, S/ts1, S/ts2, and S/ts3) to speed up the examples.
 For real applications, it is advisable to compute all of the TS structures in the TS library.
 
-Here is a representative TS structure:
-[Images]
+The four structures in this library can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
 
 ==Example 1: Making substitutions on an existing ligand==
 First, let's consider the case screening different substituted versions of the ligand/catalyst found in the TS library.  
 
-We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced the 3,3'-hydrogens (XXX) with F and iPr.
-
-To see the atom numbers, use any visualization software to look at the XYZ files in 
- $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide_example
+We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced hydrogen atoms 43 and 46 with F and iPr (see the [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example structures here])
 
 '''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means that if you are adding a new ligand to a TS geometry (see below), you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
 
+Thus, we will request replacement of atoms 18 and 21 of the ligand, which correspond to atoms 43 and 46 in the TS structure including the substrate!
+ 
 ===AARON Input File===
  reaction_type=Allylation
  template=NN-dioxide_example
