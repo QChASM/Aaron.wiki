@@ -21,7 +21,7 @@ We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we'
 '''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means that if you are adding a new ligand to a TS geometry (see below), you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
 
 Thus, we will request replacement of atoms 18 and 21 of the ligand, which correspond to atoms 43 and 46 in the TS structure including the substrate!
- 
+
 ===AARON Input File===
  reaction_type=Allylation
  template=NN-dioxide_example
