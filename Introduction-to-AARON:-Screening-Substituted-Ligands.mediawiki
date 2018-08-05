@@ -61,7 +61,6 @@ S/
 </pre> 
 AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds:
 <pre>
-================================================================================
 Status for all jobs...(Sun Aug  5 15:33:10 2018)
 --------------------------------------------------------------------------------
 Status for Cat1 jobs......
