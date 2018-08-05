@@ -2,7 +2,7 @@ AARON relies on a library of pre-computed TS structures for a given reaction.
 These pre-computed TS structures are typically for a representative model catalyst/substrate.
 AARON then computes analogous structures for new catalysts/ligands or substrates as specified in the AARON input file, allowing the user to make predictions of selectivities, etc. for other ligands and substrates.
 
-AARON comes with TS libraries for several reactions.
+AARON comes with [http://catalysttrends.org/Aaron/ts_library.php TS libraries] for several reactions.
 
 The first step in applying AARON to a new reaction is constructing a TS library.
 An ideal TS library should include all reasonable low-lying transition states for the reaction.
