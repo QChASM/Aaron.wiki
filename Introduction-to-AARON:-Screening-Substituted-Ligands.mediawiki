@@ -16,7 +16,7 @@ The four structures in this library can be viewed [http://catalysttrends.org/Aar
 ==Example 1: Making substitutions on an existing ligand==
 First, let's consider the case screening different substituted versions of the ligand/catalyst found in the TS library.  
 
-We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced hydrogen atoms 43 and 46 with F and iPr (see the [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example structures here])
+We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced hydrogen atoms 43 and 46 with F and Ph (see the [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example structures here])
 
 '''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means that if you are adding a new ligand to a TS geometry (see below), you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
 
@@ -31,7 +31,7 @@ Thus, we will request replacement of atoms 18 and 21 of the ligand, which corres
  basis=6-31G
  &Ligands
  Cat1: 18=F 21=F
- Cat2: 18=iPr 21=iPr
+ Cat2: 18=Ph 21=Ph
  &
 
 The reaction_type and template keywords are required, as is the 'Ligands' section.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc
@@ -44,7 +44,7 @@ We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.a
 The basis set is set to 6-31G to make these examples run a little more quickly.
 We use B97D with density fitting (denfit=true).
 
-The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms and catalyst Cat2 by adding iPr groups.
+The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms and catalyst Cat2 by adding Ph groups.
 Note that we can use any name we'd like to specify these ligands/catalysts (i.e. Lig19, cat19a, etc).
 
 Save the above input file to example1.in and then run 
@@ -54,8 +54,8 @@ AARON will first make directories for Cat1 and Cat2 then in each one construct a
 <pre>
 R/
   ts2/
-  ts3/
 S/
+  ts1/
   ts2/
   ts3/
 </pre> 
