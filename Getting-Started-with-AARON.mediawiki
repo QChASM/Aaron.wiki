@@ -12,6 +12,8 @@ As such, it requires the following:
 #Perl modules Math::Vector::Real and Math::MatrixReal (available from CPAN)
 #AaronTools
 
+AARON should always be run on the '''head/login node''' or other node from which you can submit jobs.
+
 =Setting Up AARON=
 (below, we assume you are using BASH or a related shell)
 
