@@ -78,36 +78,38 @@ This will allow users to specify their own default levels of theory and other jo
 
 For instance, you can set your own default levels of theory and job parameters by putting the following in .aaronrc
  gen=/scratch/group/wheeler/basis
- Default
-     solvent=gas
-     temperature=298
-     low_method=PM6
-     method=M062X
-     basis=6-31G
-     denfit=0
-     charge=0
-     mult=1
-     wall=24
-     n_procs=20
-     short_wall=2
-     short_procs=2
+Default
+    solvent=gas
+    temperature=298
+    low_method=PM6
+    method=M062X
+    basis=6-31G
+    denfit=0
+    charge=0
+    mult=1
+    wall=24
+    n_procs=20
+    short_wall=2
+    short_procs=2
 You can also create custom levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following to the end of $HOME/.aaronrc:
 
- TM_Default
-     solvent=gas
-     temperature=298
-     low_method=PM6
-     method=M06
-     basis=tm lanl2dz
-     basis=6-31G
-     ecp=tm lanl2dz
-     denfit=1
-     charge=0
-     mult=1
-     wall=48
-     n_procs=20
-     short_wall=2
-     short_procs=2
+TM_Default
+    solvent=gas
+    temperature=298
+    low_method=PM6
+    method=M06
+    basis=tm lanl2dz
+    basis=6-31G
+    ecp=tm lanl2dz
+    denfit=1
+    charge=0
+    mult=1
+    wall=48
+    n_procs=20
+    short_wall=2
+    short_procs=2
+'''Note''': As with 'Default' above, 'TM_default' must appear at the start of the line with no leading spaces.
+
 For the basis keyword, 'tm' is shorthand for any transition metal.  If no elements are specified (e.g. basis=6-31G), then this basis will be applied to all non-transition-metal atoms.
 
 ==6. Run Tests==
