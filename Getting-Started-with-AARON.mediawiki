@@ -106,3 +106,7 @@ You can also create custom levels of theory that are commonly used.  For example
      short_wall=2
      short_procs=2
 For the basis keyword, 'tm' is shorthand for any transition metal.  If no elements are specified (e.g. basis=6-31G), then this basis will be applied to all non-transition-metal atoms.
+
+==6. Run Tests==
+ cd $QCHASM/Aaron/test
+ ./test_full_install.t
