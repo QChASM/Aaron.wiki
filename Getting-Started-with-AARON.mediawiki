@@ -77,8 +77,8 @@ While not required, it is useful to also create a file called .aaronrc in $HOME 
 This will allow users to specify their own default levels of theory and other job-related parameters (number of cores, etc), which allows for the simplification of AARON input files.
 
 For instance, you can set your own default levels of theory and job parameters by putting the following in .aaronrc
- gen=/scratch/group/wheeler/basis
 <pre>
+gen=/scratch/group/wheeler/basis
 Default
     solvent=gas
     temperature=298
@@ -95,6 +95,21 @@ Default
 </pre>
 You can also create custom levels of theory that are commonly used.  For example, you could define a default for computations of transition metal-containing compounds by adding the following to the end of $HOME/.aaronrc:
 <pre>
+gen=/scratch/group/wheeler/basis
+Default
+    solvent=gas
+    temperature=298
+    low_method=PM6
+    method=M062X
+    basis=6-31G
+    denfit=0
+    charge=0
+    mult=1
+    wall=24
+    n_procs=20
+    short_wall=2
+    short_procs=2
+
 TM_Default
     solvent=gas
     temperature=298
