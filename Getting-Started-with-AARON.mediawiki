@@ -22,7 +22,7 @@ Follow these directions for a '''full install''' of AaronTools:
 [https://github.com/QChASM/AaronTools/wiki/Setting-up-AaronTools]
 
 Confirm that all AaronTools tests are passed before proceeding:
- cd $QCHASM/AaronTools/tests
+ cd $QCHASM/AaronTools/test
  ./test_simple_install.t
  ./test_full_install.t
 ==2. Clone AARON from GitHub==
