@@ -34,21 +34,24 @@ Confirm that all AaronTools tests are passed before proceeding:
 Defaults for all AARON users are specified in $QCHASM/Aaron/.aaronrc.
 This includes both default levels of theory but also job parameters such as default wall times and number of processors (cores).
 A typical .aaronrc file is as follows:
- gen=/home/group/wheeler/basis/
- Default
-     solvent=Dichloromethane
-     solvent_model=PCM
-     temperature=298
-     low_method=PM6
-     method=B97D
-     basis=def2tzvp
-     denfit=1
-     charge=0
-     mult=1
-     wall=12
-     n_procs=20
-     short_wall=2
-     short_procs=2
+<pre>
+gen=/home/group/wheeler/basis/
+Default
+    solvent=Dichloromethane
+    solvent_model=PCM
+    temperature=298
+    low_method=PM6
+    method=B97D
+    basis=def2tzvp
+    denfit=1
+    charge=0
+    mult=1
+    wall=12
+    n_procs=20
+    short_wall=2
+    short_procs=2
+</pre>
+'''Note''': Currently, 'Default' must appear at the '''start of the line''' with no leading spaces!
 The first line specifies the path to basis set files for 'gen' basis sets.
 Even if you don't plan to use gen basis sets, just put some path here.
 
