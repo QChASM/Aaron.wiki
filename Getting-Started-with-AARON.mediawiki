@@ -29,7 +29,7 @@ Confirm that all AaronTools tests are passed before proceeding:
  cd $QCHASM
  git clone https://github.com/QChASM/Aaron.git
 ==3. Add AARON to your PATH==
- echo 'export PATH=$PATH:$QCHASM/AARON/bin' >> ~/.bashrc
+ echo 'export PATH=$PATH:$QCHASM/Aaron/bin' >> ~/.bashrc
 ==4. Create $QCHASM/Aaron/.aaronrc==
 Defaults for all AARON users are specified in $QCHASM/Aaron/.aaronrc.
 This includes both default levels of theory but also job parameters such as default wall times and number of processors (cores).
