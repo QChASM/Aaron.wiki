@@ -18,4 +18,4 @@ Typically, you would launch one screen for each AARON job running
  screen -S Example1
  Cntrl-a d
  screen -S Example2
- etc.
+ ...
