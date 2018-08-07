@@ -10,16 +10,18 @@ The structures in the TS library for this reaction are catalyzed by 2,2'-bipyrid
 For this reaction, one should consider a total of 10 TS structures: 5 leading to the (R)-alcohol and 5 leading to (S), which correspond to different arrangements of the substrate and catalyst around a hexacoordinate silicon.
 However, for these examples we will compute only the four lowest-lying TS structures (R/ts2, S/ts1, S/ts2, and S/ts3) to speed up the examples (for real applications, it is advisable to compute all of the TS structures in the TS library!).
 
-The four structures in this library can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
+The lowest-lying TS structure (R/ts2) is shown below:
+
+[[https://github.com/QChASM/Aaron/blob/master/images/Allylation_RTS2.png|width=200px]]
+
+The other three structures in this library can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
 
 ==Example 1: Making substitutions on an existing ligand==
 First, let's consider the case screening different substituted versions of the ligand/catalyst found in the TS library.  
 
-We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced hydrogen atoms 43 and 46 with F).
+We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced hydrogen atoms 18 and 21 of the ligand with F).
 
-'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  This means that if you are adding a new ligand to a TS geometry (see below), you should look at the ligand XYZ file from the Ligand library rather than an example of a TS structure with this ligand!
-
-Thus, we will request replacement of atoms 18 and 21 of the ligand, which correspond to atoms 43 and 46 in the TS structure including the substrate!
+'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  
 
 ===AARON Input File===
  reaction_type=Allylation
@@ -30,7 +32,6 @@ Thus, we will request replacement of atoms 18 and 21 of the ligand, which corres
  basis=6-31G
  &Ligands
  Cat1: 18=F 21=F
- Cat2: 18=Ph 21=Ph
  &
 
 The reaction_type and template keywords are required, as is the 'Ligands' section.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc
@@ -43,13 +44,14 @@ We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.a
 The basis set is set to 6-31G to make these examples run a little more quickly.
 We use B97D with density fitting (denfit=true).
 
-The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms and catalyst Cat2 by adding Ph groups.
-Note that we can use any name we'd like to specify these ligands/catalysts (i.e. Lig19, cat19a, etc).
+The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms .
+
+Note that we can use any name we'd like to specify the ligands/catalysts (i.e. Lig19, cat19a, etc).
 
 Save the above input file to example1.in and then run 
  Aaron example1.in
 
-AARON will first make directories for Cat1 and Cat2 then in each one construct a directory tree mimicking that found in the TS library for this reaction:
+AARON will first make the directory Cat1 then construct a directory tree mimicking that found in the TS library for this reaction:
 <pre>
 R/
   ts2/
@@ -72,29 +74,6 @@ The following jobs are pending:
  Cat1/S/ts2 step 3 attempt 1: No msg recorded
  Cat1/S/ts3 step 3 attempt 1: No msg recorded
 --------------------------------------------------------------------------------
-Status for Cat2 jobs......
-
-The following jobs are running:
- Cat2/R/ts2/Cf1 step 2 attempt 1 cycle 1. Progress: 0.069840/NO, 0.003582/NO, 0.409419/NO, 0.000467/NO
- Cat2/S/ts1/Cf1 step 2 attempt 1 cycle 1. Progress: 0.089284/NO, 0.007370/NO, 0.535821/NO, 0.001161/NO
-
-The following jobs are pending:
- Cat2/S/ts2/Cf1 step 2 attempt 1: No msg recorded
- Cat2/S/ts3/Cf1 step 2 attempt 1: No msg recorded
-
-The following jobs have not been started and are awaiting other jobs to finish:
- Cat2/R/ts2/Cf2
- Cat2/R/ts2/Cf3
- Cat2/R/ts2/Cf4
- Cat2/S/ts1/Cf2
- Cat2/S/ts1/Cf3
- Cat2/S/ts1/Cf4
- Cat2/S/ts2/Cf2
- Cat2/S/ts2/Cf3
- Cat2/S/ts2/Cf4
- Cat2/S/ts3/Cf2
- Cat2/S/ts3/Cf3
- Cat2/S/ts3/Cf4
 
 Aaron will check status of all jobs after 300 seconds
  Sleeping...
@@ -104,8 +83,6 @@ Aaron will check status of all jobs after 300 seconds
 </pre>
 AARON lists running, pending, and finished jobs for each catalyst/ligand.
 For Cat1, all four TS structures have advanced to Step 3.
-For Cat2, the initial conformation (Cf1) of the four TS structures are awaiting Step 1.
-The other conformations (Cf2, Cf3, etc., which correspond to different combinations of rotamers of the two Ph groups) are awaiting the completion of the Cf1 optimizations (AARON performs a hierarchical search of conformations of rotatable substituents).
 
 Also reported is the number of 'attempts' that have been made for the current step, as well as the number of cycles (a new cycle is started any time AARON needs to return to a previous Step in order to correct an erroneous geometry).
 
