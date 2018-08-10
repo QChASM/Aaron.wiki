@@ -64,7 +64,6 @@ AARON will then proceed through a prescribed series of 5 different steps to loca
 
 For instance, here is the status update after these jobs have been running for some time:
 <pre>
-================================================================================
 Status for all jobs...(Fri Aug 10 07:36:27 2018)
 --------------------------------------------------------------------------------
 Status for Cat1 jobs......
