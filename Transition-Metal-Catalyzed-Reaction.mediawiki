@@ -9,6 +9,7 @@ There are only two TS structures in the TS template library, corresponding to ac
 We will compute these two TS structures at the M06-2X/6-31G/LANL2DZ level of theory for both the original substrate and one with a Me replaced with CF3.
 
 ==AARON Input File==
+<pre>
 reaction_type=Ir-Indole
 template=CH3
 temperature=313.15
@@ -28,7 +29,7 @@ Lig1: None
 &Substrates
 Sub22: 25=CF3
 &
-
+</pre>
 Note that we include two basis set lines:
 
 <code>basis=tm LanL2DZ</code> and <code>ecp=tm LanL2DZ</code> requests that LANL2DZ basis set and ECP be used for any transition metal (tm; alternatively, we could have specified Ir here). 
