@@ -64,29 +64,29 @@ AARON will then proceed through a prescribed series of 5 different steps to loca
 
 For instance, here is the status update after these jobs have been running for some time:
 <pre>
-Status for all jobs...(Sun Aug  5 18:15:21 2018)
+================================================================================
+Status for all jobs...(Fri Aug 10 07:36:27 2018)
 --------------------------------------------------------------------------------
 Status for Cat1 jobs......
 
-The following jobs are pending:
- Cat1/R/ts2 step 3 attempt 1: No msg recorded
- Cat1/S/ts1 step 3 attempt 1: No msg recorded
- Cat1/S/ts2 step 3 attempt 1: No msg recorded
- Cat1/S/ts3 step 3 attempt 1: No msg recorded
---------------------------------------------------------------------------------
+Pending jobs:
+ Cat1/R/ts2 step 1 attempt 1: No msg recorded
+ Cat1/S/ts1 step 1 attempt 1: No msg recorded
+ Cat1/S/ts2 step 1 attempt 1: No msg recorded
+ Cat1/S/ts3 step 1 attempt 1: No msg recorded
 
-Aaron will check status of all jobs after 300 seconds
- Sleeping...
 
 Aaron will check status of all jobs after 300 seconds
  Sleeping...
 </pre>
 AARON lists running, pending, and finished jobs for each catalyst/ligand.
-For Cat1, all four TS structures have advanced to Step 3.
+Currently, all four jobs are pending for 'step 1'.
 
-Also reported is the number of 'attempts' that have been made for the current step, as well as the number of cycles (a new cycle is started any time AARON needs to return to a previous Step in order to correct an erroneous geometry).
+Also reported is the number of 'attempts' that have been made for the current step.  Attempts refers to the number of times AARON has had to restart this particular step.
+For later steps, AARON will also report the number of 'cycles'. 
+A new cycle is started any time AARON needs to return to a previous step in order to correct an erroneous geometry.
 
-When there are running jobs, 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
+When there are running jobs, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
  Cat1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
 
 If you wish to examine any particular input (.com) or output (.log) file, these can be readily located within the directory structure built by AARON.
@@ -104,6 +104,15 @@ If any problems are detected with a job (an error in the output file, a structur
 In this way, AARON minimizes wasted CPU time, since problems with optimizations are detected and corrected within 5 minutes.
 
 After each 5 minute update, AARON will print relative and absolute energies, enthalpies, etc. for any completed optimizations to a '_thermo' file (e.g. example1_thermo.dat).
+
+===Notes on Restarting AARON===
+AARON can be killed and restarted without issue.
+AARON writes it's current state to a hidden file called .status after each 5 minute update.
+As such, it's best to kill AARON when 'sleeping' to avoid killing AARON while it is in the middle of writing this file.
+AARON uses .status when restarted.
+Because of this, if you decide to delete previous AARON files and 'start over' in a given directory, '''make sure you also delete .status!'''
+
+AARON is designed to run continuously, so it is best to run AARON using screen or another, similar utility.  See [[Using Screen]].
 
 ==Example 2: Mapping New Ligands==
 Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
