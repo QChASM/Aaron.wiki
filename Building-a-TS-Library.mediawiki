@@ -1,4 +1,14 @@
 =IN PROGRESS=
+==Symmetry==
+AARON will automatically search rotamers of any substituent on the ligand as long as that substituent is in the substituent library.
+It will also search rotamers of any substituent '''added to the substrate.'''
+As such, it is typically best to build the TS library with a trimmed down version of the substrate, and then specify in the input file that AARON should add the substituents.
+
+'''Rotamers are only considered for the newly formed bond!'''
+
+[For example, substituting one H of a methyl group with Ph (to make a benzyl group) will break the symmetry of the methyl group, but AARON will not know to search for the rotamers of the benzyl group (only the added Ph).  
+Therefore, it is preferable to completely replace the methyl group with benzyl, in which case AARON will automatically explore X rotamers of this group.
+
 AARON relies on a library of pre-computed TS structures for a given reaction.
 These pre-computed TS structures are typically for a representative model catalyst/substrate.
 AARON then computes analogous structures for new catalysts/ligands or substrates as specified in the AARON input file, allowing the user to make predictions of selectivities, etc. for other ligands and substrates.
