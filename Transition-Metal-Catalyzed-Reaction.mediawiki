@@ -6,7 +6,7 @@ As an example, consider the Ir-catalyzed CH functionalization of XXX.
 
 There are only two TS structures in the TS template library, corresponding to activation of HX or HX.
 
-We will compute these two TS structures at the M06-2X/6-31G/LANL2DZ level of theory for both the original substrate and one with a Me replaced with CF3.
+We will compute these two TS structures using M06-2X with LANL2DZ basis set and ECP on the Ir and 6-31G** on all other atoms for both the original substrate and one with a Me replaced with CF3.
 
 ==AARON Input File==
 <pre>
