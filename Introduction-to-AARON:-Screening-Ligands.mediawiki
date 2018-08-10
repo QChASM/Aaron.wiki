@@ -104,6 +104,29 @@ In this way, AARON minimizes wasted CPU time, since problems with optimizations 
 
 After each 5 minute update, AARON will print relative and absolute energies, enthalpies, etc. for any completed optimizations to a '_thermo' file (e.g. example1_thermo.dat).
 
+Once complete, AARON will automatically terminate:
+<pre>
+Status for all jobs...(Fri Aug 10 10:03:15 2018)
+--------------------------------------------------------------------------------
+Status for Cat1 jobs......
+
+Completed optimizations:
+ Cat1/R/ts2 finished normally
+ Cat1/S/ts1 finished normally
+ Cat1/S/ts2 finished normally
+ Cat1/S/ts3 finished normally
+
+
+Aaron finished, terminated normally
+</pre>
+
+At this point, relative and absolute energies, free energies, etc. of all computed structures should be listed in 
+ example1_thermo.dat
+The optimized geometries can be found in
+ Cat1/Cat1_XYZ
+If you wish to gather all coordinates, run the utility <code>print_SI</code>:
+ print_SI example1.in
+This will generate a single text file containing all optimized coordinates.  This, combined with the thermo.dat file should be included as Supporting Information.
 ===Notes on Restarting AARON===
 AARON can be killed and restarted without issue.
 AARON writes it's current state to a hidden file called .status after each 5 minute update.
