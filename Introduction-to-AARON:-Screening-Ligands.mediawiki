@@ -194,9 +194,12 @@ Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
 Sub1: 14=CN
 Sub2: 14=iPr
 &
+</pre>
 
-In this case, we are making predictions for two catalysts and '''three substrates'''.  The first substrate is that contained in the TS library, which is run by default.  AARON will also compute all TS structures for substrate 'Sub1' constructed by replacing atom 14 '''of the substrate''' with CN and 'Sub2' by replacing atom 14 of the substrate with iPr.  Note that it will not actually start running calculations for the 'new' substrate until the structures for the original substrate have been optimized--these structures are then used as the templates for the new substrate.
+In this case, we are making predictions for all six combinations of two catalysts and '''three substrates'''.  The first substrate is that contained in the TS library, which is run by default.  AARON will also compute all TS structures for substrate 'Sub1' constructed by replacing atom 14 '''of the substrate''' with CN and 'Sub2' by replacing atom 14 of the substrate with iPr.  Note that it will not actually start running calculations for the 'new' substrates until the structures for the original substrate have been optimized--these structures are then used as the templates for the new substrate.
 
-This is our first example in which we are adding a rotatable substituent (iPr).
+Note that this is our first example in which we are adding a rotatable substituent (iPr).
 For any rotatable substituent we add to the substrate, AARON will automatically construct different conformations depending on the symmetry of the substituent.
-AARON will also automatically detect and rotate any rotatable substituent on the catalyst/ligand (regardless of whether we added it or not!).
+These will be run in subdirectories named 'Cf1', 'Cf2', etc.
+
+In general, AARON will also automatically detect and rotate any rotatable substituent on the catalyst/ligand (regardless of whether we added it or not!).
