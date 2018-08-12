@@ -1,9 +1,11 @@
 =IN PROGRESS=
 =Overview=
 Another common use of AARON is to make predictions for a given ligand/catalyst for different substrates.
-This can be done for any substrate that can be formed by performing substitutions on the substrate present in the TS template library.
+This can be done for any substrate that can be formed by '''performing substitutions on the substrate present in the TS template library'''.
 
-As an example, below we screen XXX for XXX across 3 different substrates.
+As an example, below we use AARON to make predictions of the regioselectivity of an Ir-catalyzed CH activation of indoles using three different substrates.
+
+This will use 
 
 ==AARON Input File==
 To screen substrates, you need to specify '''at least one ligand'''.
