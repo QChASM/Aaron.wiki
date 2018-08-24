@@ -1,3 +1,4 @@
+=IN PROGRESS=
 =Overview=
 The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
 
@@ -169,3 +170,38 @@ Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
 This will create two directories (Cat1 and Cat2) and then replicate the directory structure of the TS library just as it did with Example 1 above.
 For each catalyst, AARON will automatically compute all TS structures found in the library.
 
+==Example 3: Higher-level single point energies==
+Often, one computes higher-level single point energies on geometries optimized at a lower level of theory.
+AARON can automate this.
+'''However, currently AARON can only handle DFT, not any ab initio methods.'''
+
+===AARON Input File===
+<pre>
+reaction_type=Allylation
+template=NN-dioxide
+method=b97d
+basis=6-31G
+high_method=wb97xd
+high_basis=def2tzvp
+charge=1
+reaction_type=Allylation
+template=NN-dioxide_example
+charge=1
+method=b97d
+denfit=true
+basis=6-31G
+&Ligands
+Cat1: ligand=bi-isoquinoline-NN-dioxide
+Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
+&
+</pre>
+
+This input file is identical to Example 2, but we are now requesting wB97X-D/def2TZVP single point energies to be computed at the B97-D/6-31G geometries.
+
+If you have already completed all optimizations, you can easily add this request for higher-level single points.
+Simply modify the input file as above, '''delete .status''', then re-start AARON.
+It is necessary to delete .status since AARON stores the status of each optimization in this file.  
+Because AARON will have already finished the originally requested computations, all geometries will be marked as 'completed' and it will ignore any request to run additional single point energies.
+By deleting .status, AARON will re-check all files and find that it still needs to run these single point energies.
+
+The resulting _thermo.dat file will contain the following:
