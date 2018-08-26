@@ -60,9 +60,9 @@ Cat1: 18=F 21=F
 
 One can also specify custom default levels of theory for different types of reactions, thus greatly simplifying AARON input files.
 
-The most obvious of these is to define default levels of theory for transition metal catalyzed reactions.
+The most obvious use of this approach is to define default levels of theory for transition metal catalyzed reactions.
 
-For instance, suppose you put the following in either $QCHASM/Aaron/.aaronrc or $HOME/.aaronrc:
+For instance, suppose you put the following in $HOME/.aaronrc:
 <pre>
 gen=/scratch/group/wheeler/basis
 Default
@@ -120,12 +120,13 @@ template=CH3
 solvent=gas
 low_method=PM6
 method=M06
-basis=tm LanL2DZ
-ecp=tm LanL2DZ
+basis=tm LANL2DZ
+ecp=tm LANL2DZ
 basis=6-31G**
 denfit=0
 charge=1
 mult=1
+wall=48
 &Ligands
 Lig1: None
 &
