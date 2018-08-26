@@ -3,7 +3,7 @@ Another common use of AARON is to make predictions for a given ligand/catalyst f
 This can be done for any substrate that can be formed by '''performing substitutions on the substrate present in the TS template library'''.
 The substitutions are specified within the a '&Substrates' section of the AARON input file.
 
-=Example 1=
+=Example 1: Screening Multiple Substrates=
 We will again use the bipyridine-N,N'-dioxide catalyzed allylation of aromatic aldehydes as an example.
 This time, however, we'll consider benzaldehydes with substitutions at atom 14:
 
