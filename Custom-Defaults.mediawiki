@@ -134,3 +134,24 @@ Lig1: None
 Sub3: 25=CF3
 &
 </pre>
+
+=AARON Input Files=
+The following can be set in the AARON input file:
+
+==Gaussian options==
+ temperature=[temperature in K]
+ denfit=[true|false]
+ charge=[integer value of charge]
+ mult=[integervalue of spin multiplicity]
+ solvent_model=[pcm, smd, etc]
+ solvent=[dichloromethane, water, etc]
+ grid=[integration grid keyword]
+ gen=[name of gen basis set]
+ emp_dispersion=[empirical dispersion keywords. e.g. emp_dispersion=GD3]
+ custom=[alias for custom defaults (case sensitive).  See above]
+
+==Cluster Options== 
+ n_procs=[number of processors for steps2-5]
+ wall=[walltime in hours for steps2-5]
+ short_procs=[number of cores for step1]
+ short_wall=[walltime in hours for step1]
