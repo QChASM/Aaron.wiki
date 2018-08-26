@@ -87,11 +87,27 @@ A new cycle is started any time AARON needs to return to a previous step in orde
 
 Here is the status screen at a later time:
 <pre>
+Status for all jobs...(Sun Aug 26 11:39:52 2018)
+--------------------------------------------------------------------------------
+Status for Cat1 jobs......
 
+Completed jobs:
+ Cat1/S/ts2 step 3 is done
+ Cat1/S/ts3 step 3 is done
+
+Completed optimizations:
+ Cat1/R/ts2 finished normally
+
+Running jobs:
+ Cat1/S/ts1 step 2 attempt 1 cycle 1. Progress: 0.065594/NO, 0.004914/NO, 0.308802/NO, 0.001190/NO
+
+
+Aaron will check status of all jobs after 300 seconds
+ Sleeping...
 </pre>
 
 Now that there are running jobs, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
- Cat1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
+ Cat1/S/ts1 step 2 attempt 1 cycle 1. Progress: 0.065594/NO, 0.004914/NO, 0.308802/NO, 0.001190/NO
 
 If you wish to examine any particular input (.com) or output (.log) file, these can be readily located within the directory structure built by AARON.
 These files are named according to the ligand/catalyst name, stereoisomer, TS number, and the step number.
@@ -180,46 +196,15 @@ Because of this, if you decide to delete previous AARON files and 'start over' i
 
 AARON is designed to run continuously, so it is best to run AARON using screen or another, similar utility.  See [[Using Screen]].
 
-==Example 2: Multiple Ligands and Conformations==
-Next, let's add an additional catalyst to the input file from Example 1 above.
-For Cat 2, we will add Ph groups to 
+===Other things to watch out for===
+'''Do not''' run multiple AARON jobs from a single directory.
+Furthermore, '''do not''' run any AARON job in a sub-directory of any other AARON job.
 
-==Example 3: Mapping New Ligands==
-Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
-
-We'll replace the bipyridine-N,N'-dioxide found in the TS library with a biisoquinoline-N,N'-dioxide.
-We'll run both the unsubstituted case and that with atoms 14 and 17 replaced with F atoms
-
-[[https://github.com/QChASM/Aaron/blob/master/images/isoquinoline.JPG|width=400px]]
-
-
-===AARON Input File===
-<pre>
-reaction_type=Allylation
-template=NN-dioxide
-method=b97d
-basis=6-31G
-charge=1
-reaction_type=Allylation
-template=NN-dioxide_example
-charge=1
-method=b97d
-denfit=true
-basis=6-31G
-&Ligands
-Cat1: ligand=bi-isoquinoline-NN-dioxide
-Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
-&
-</pre>
-
-This will create two directories (Cat1 and Cat2) and then replicate the directory structure of the TS library just as it did with Example 1 above.
-For each catalyst, AARON will automatically compute all TS structures found in the library.
-
-==Example 4: Higher-level single point energies==
+==Example 2: Higher-level single point energies==
 Often, one computes higher-level single point energies on geometries optimized at a lower level of theory.
-AARON can automate this.
+AARON can automatically do this.
 '''Note that currently AARON can only handle DFT methods, not any ab initio methods.'''
-Higher-level ab initio single points as well as single points using Orca will be implemented soon.
+The ability to compute ab initio single points using Gaussian as well as single points using Orca will be implemented soon.
 
 ===AARON Input File===
 <pre>
@@ -251,3 +236,72 @@ Because AARON will have already finished the originally requested computations, 
 By deleting .status, AARON will re-check all files and find that it still needs to run these single point energies.
 
 The resulting _thermo.dat file will contain the following:
+
+==Example 3: Multiple Ligands and Conformations==
+Next, let's add an additional catalyst to the input file from Example 1 above.
+For Cat 2, we will replace atoms 18 and 21 of the catalyst with Ph groups.
+
+===AARON Input File===
+<pre>
+reaction_type=Allylation
+template=NN-dioxide_example
+charge=1
+method=b97d
+denfit=true
+basis=6-31G
+&Ligands
+Cat1: 18=F 21=F
+Cat2: 18=Ph 21=Ph
+&
+</pre>
+
+This change can be made directly to the input file from example1.
+If you then restart AARON, it will re-parse the input file and start calculations for Cat2.
+If computations are still needed to finish Cat1, these will also be run as usual.
+
+The status screen will show a list of finished, pending, etc. jobs for each catalyst.
+
+Unlike F, the new Ph substituents can adopt multiple conformations.
+AARON will perform a hierarchical search of the two conformers of the two Ph groups.
+As such, under each directory (e.g. Cat2/R/ts2) it will create sub-directories for four conformations (Cf1-4).
+Some of these conformers will not start until other conformations are completed, so the status screen will show a list of jobs that are awaiting other jobs to finish.
+If two conformers are the same (based on the RMSD), then AARON will kill any running job for one of the duplicate conformations and provide a list of 'Repeated conformers' on the status screen.
+
+Once completed, the relative and absolute thermochemistry for each catalyst (Cat1 and Cat2) will be listed in example1_thermo.dat.
+
+The data for Cat1 will be the same as above.
+For Cat2, the only difference is that the relative energy table now also includes the 'effective' energy, enthalpy, and free energy for each transition state which has been Boltzmann-weighted over all unique conformations:
+<pre>
+
+</pre>
+
+
+==Example 4: Mapping New Ligands==
+Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
+
+We'll replace the bipyridine-N,N'-dioxide found in the TS library with a biisoquinoline-N,N'-dioxide (see below).
+We'll run both the unsubstituted case and that with atoms 14 and 17 replaced with F atoms
+
+[[https://github.com/QChASM/Aaron/blob/master/images/isoquinoline.JPG|width=400px]]
+
+===AARON Input File===
+<pre>
+reaction_type=Allylation
+template=NN-dioxide
+method=b97d
+basis=6-31G
+charge=1
+reaction_type=Allylation
+template=NN-dioxide_example
+charge=1
+method=b97d
+denfit=true
+basis=6-31G
+&Ligands
+Cat3: ligand=bi-isoquinoline-NN-dioxide
+Cat4: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
+&
+</pre>
+
+This will create two directories (Cat3 and Cat4) and then replicate the directory structure of the TS library just as it did with Example 2 above.
+Note that we could have simply added these two catalysts to the list of ligands in the original example1.in and then restarted AARON.
