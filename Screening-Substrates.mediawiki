@@ -67,6 +67,6 @@ Sub2: 14=F
 &
 </pre>
 
-In this case, we are making predictions for all six combinations of two catalysts and '''three substrates'''.  The first substrate is that contained in the TS library, which is run by default.  AARON will also compute all TS structures for substrate 'Sub1' constructed by replacing atom 14 '''of the substrate''' with CN and 'Sub2' by replacing atom 14 of the substrate with iPr.  Note that it will not actually start running calculations for the 'new' substrates until the structures for the original substrate have been optimized--these structures are then used as the templates for the new substrate.
-
 In general, AARON will also automatically detect and rotate any rotatable substituent on the catalyst/ligand (regardless of whether we added it or not!).
+
+For the substrate, only '''newly added substituents''' will be rotated.
