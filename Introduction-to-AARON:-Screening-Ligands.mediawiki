@@ -2,13 +2,12 @@
 =Overview=
 The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
 
-This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (see the current structures available in the [http://catalysttrends.org/Aaron/ts_library.php TS Library]). See [[Building a TS Library]] for instructions on building your own TS library.
+This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each example, we'll use an existing TS library (see the current structures available in the [http://catalysttrends.org/Aaron/ts_library.php TS Library]). See [[Building a TS Library]] for instructions on building your own TS library.
 
-For all of these examples, we'll use a simplified version of an organocatalyzed allylation reaction.
+In particular, we'll use a simplified version of an bipyridine-N,N'-dioxide catalyzed allylation of benzaldehyde.
 This is a simple reaction with a single, well-defined elementary step that is stereocontrolling.
-The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.
 For this reaction, one should consider a total of 10 TS structures: 5 leading to the (R)-alcohol and 5 leading to (S), which correspond to different arrangements of the substrate and catalyst around a hexacoordinate silicon.
-However, for these examples we will compute only the four lowest-lying TS structures (R/ts2, S/ts1, S/ts2, and S/ts3) to speed up the examples (for real applications, it is advisable to compute all of the TS structures in the TS library!).
+However, for these examples we will compute '''only the four lowest-lying TS structures''' (R/ts2, S/ts1, S/ts2, and S/ts3) to speed up the examples (for real applications, it is advisable to compute all of the TS structures in the TS library!).
 
 The lowest-lying TS structure (R/ts2) is shown below:
 
@@ -17,9 +16,9 @@ The lowest-lying TS structure (R/ts2) is shown below:
 The other three structures in this library can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
 
 ==Example 1: Making substitutions on an existing ligand==
-First, let's consider the case screening different substituted versions of the ligand/catalyst found in the TS library.  
+First, let's consider the case screening a substituted version of the ligand/catalyst found in the TS library.  
 
-We'll make predictions for two substituted bipyridine-N,N'-dioxides in which we've replaced hydrogen atoms 18 and 21 of the ligand with F).
+We'll make predictions for a substituted bipyridine-N,N'-dioxide in which we've replaced hydrogen atoms 18 and 21 of the ligand with F.
 
 '''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  
 
@@ -41,9 +40,8 @@ This input file requests that we use the TS structures from
  $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide_example
 
 The only keywords are the charge, denfit, method, and basis set.  
-We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.aaronrc is neutral (0).
-The basis set is set to 6-31G to make these examples run a little more quickly.
-We use B97D with density fitting (denfit=true).
+We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.aaronrc is neutral (charge = 0).
+We will use B97D (method=B97) with density fitting (denfit=true) and 6-31G basis set (basis=6-31G) to ensure that this examples runs quickly.
 
 The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms .
 
@@ -63,7 +61,7 @@ S/
 </pre> 
 AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds.
 
-For instance, here is the status update after these jobs have been running for some time:
+For instance, here is the status update immediately after starting AARON:
 <pre>
 Status for all jobs...(Fri Aug 10 07:36:27 2018)
 --------------------------------------------------------------------------------
@@ -81,13 +79,18 @@ Aaron will check status of all jobs after 300 seconds
 </pre>
 
 AARON lists running, pending, and finished jobs for each catalyst/ligand.
-Currently, all four jobs are pending for 'step 1'.
+(Currently, all four jobs are pending for 'step 1'.)
 
 Also reported is the number of 'attempts' that have been made for the current step.  Attempts refers to the number of times AARON has had to restart this particular step.
 For later steps, AARON will also report the number of 'cycles'. 
 A new cycle is started any time AARON needs to return to a previous step in order to correct an erroneous geometry.
 
-When there are running jobs, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
+Here is the status screen at a later time:
+<pre>
+
+</pre>
+
+Now that there are running jobs, the 'Progress' section reports the Maximum Force, RMS Force, Maximum Displacement, and RMS Displacement along with whether or not these are converged for the current geometry optimization step:
  Cat1/R/ts1 step 2 attempt 1 cycle 1. Progress: 0.009347/NO, 0.000378/YES, 0.037218/NO, 0.000089/YES
 
 If you wish to examine any particular input (.com) or output (.log) file, these can be readily located within the directory structure built by AARON.
@@ -177,7 +180,11 @@ Because of this, if you decide to delete previous AARON files and 'start over' i
 
 AARON is designed to run continuously, so it is best to run AARON using screen or another, similar utility.  See [[Using Screen]].
 
-==Example 2: Mapping New Ligands==
+==Example 2: Multiple Ligands and Conformations==
+Next, let's add an additional catalyst to the input file from Example 1 above.
+For Cat 2, we will add Ph groups to 
+
+==Example 3: Mapping New Ligands==
 Next, let's consider the case of screening different a different catalyst as well as a substituted analog of this catalyst. We will again use the organocatalyzed allylation reaction.
 
 We'll replace the bipyridine-N,N'-dioxide found in the TS library with a biisoquinoline-N,N'-dioxide.
@@ -208,10 +215,11 @@ Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
 This will create two directories (Cat1 and Cat2) and then replicate the directory structure of the TS library just as it did with Example 1 above.
 For each catalyst, AARON will automatically compute all TS structures found in the library.
 
-==Example 3: Higher-level single point energies==
+==Example 4: Higher-level single point energies==
 Often, one computes higher-level single point energies on geometries optimized at a lower level of theory.
 AARON can automate this.
-'''However, currently AARON can only handle DFT, not any ab initio methods.'''
+'''Note that currently AARON can only handle DFT methods, not any ab initio methods.'''
+Higher-level ab initio single points as well as single points using Orca will be implemented soon.
 
 ===AARON Input File===
 <pre>
@@ -236,7 +244,7 @@ Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
 
 This input file is identical to Example 2, but we are now requesting wB97X-D/def2TZVP single point energies to be computed at the B97-D/6-31G geometries.
 
-If you have already completed all optimizations, you can easily add this request for higher-level single points.
+If you have already completed all optimizations from Example 3, you can easily add this request for higher-level single points.
 Simply modify the input file as above, '''delete .status''', then re-start AARON.
 It is necessary to delete .status since AARON stores the status of each optimization in this file.  
 Because AARON will have already finished the originally requested computations, all geometries will be marked as 'completed' and it will ignore any request to run additional single point energies.
