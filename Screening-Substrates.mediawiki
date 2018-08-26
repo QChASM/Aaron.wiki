@@ -2,37 +2,42 @@
 =Overview=
 Another common use of AARON is to make predictions for a given ligand/catalyst for different substrates.
 This can be done for any substrate that can be formed by '''performing substitutions on the substrate present in the TS template library'''.
+The substitutions are specified within the a '&Substrates' section of the AARON input file.
 
-As an example, below we use AARON to make predictions of the regioselectivity of an Ir-catalyzed CH activation of indoles using three different substrates.
-
-This will use 
+We will again use the bipyridine-N,N'-dioxide catalyzed allylation of aromatic aldehydes as an example.
+This time, however, we'll consider substituted benzaldehydes as the substrate.
 
 ==AARON Input File==
-To screen substrates, you need to specify '''at least one ligand'''.
+Note that you need always to specify '''at least one ligand'''.
 This ligand can be just the ligand present in the TS library ('None') or some new ligand or substituted ligand.
 
-For example, we can compute all TS structures for the reaction below across two substrates constructed by substituting atom 25 with tBu and iPr:
+The input file below will request all TS structures be computed for the allylation of substituted benzaldehyde for substrates constructed by replacing atom 14 with CN and F using the ligand present in the TS library (bipyridine-N,N'-dioxide):
 <pre>
-reaction_type=Ir-Indole
-template=CH3
-solvent=gas
-method=M06
-ecp=Ir lanl2dz
-basis=Ir lanl2dz
-basis=C H O N 6-31G(d,p)
+reaction_type=Allylation
+template=NN-dioxide
+method=b97d
+basis=6-31G
 charge=1
+reaction_type=Allylation
+template=NN-dioxide_example
+charge=1
+method=b97d
+denfit=true
+basis=6-31G
 &Ligands
-Lig1: None
+Cat1: None
 &
 &Substrates
-Sub1: 25=tBu
-Sub2: 25=iPr
+Sub1: 14=CN
+Sub2: 14=F
 &
 </pre>
 
 ==Example 2: Screening multiple ligands over multiple substrates==
-Finally, we can vary both the ligand and the substrate. 
-We consider the same two catalysts as in Example 2, but now, in addition to computing TS structures for the built-in substrate (which is done automatically), we will also make predictions for two substituted benzaldehydes.
+AARON can also screen multiple catalysts/ligands over multiple substrates.
+For instance, you could screen a set of 10 catalysts over six substrates, providing a total of 60 predictions for each combination.
+
+We will consider the same two substrates as in Example 1, but now, in addition to computing TS structures for the built-in substrate (which is done automatically), we will also make predictions for two substituted benzaldehydes.
 ===AARON Input File===
 <pre>
 reaction_type=Allylation
@@ -52,14 +57,10 @@ Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
 &
 &Substrates
 Sub1: 14=CN
-Sub2: 14=iPr
+Sub2: 14=F
 &
 </pre>
 
 In this case, we are making predictions for all six combinations of two catalysts and '''three substrates'''.  The first substrate is that contained in the TS library, which is run by default.  AARON will also compute all TS structures for substrate 'Sub1' constructed by replacing atom 14 '''of the substrate''' with CN and 'Sub2' by replacing atom 14 of the substrate with iPr.  Note that it will not actually start running calculations for the 'new' substrates until the structures for the original substrate have been optimized--these structures are then used as the templates for the new substrate.
-
-Note that this is our first example in which we are adding a rotatable substituent (iPr).
-For any rotatable substituent we add to the substrate, AARON will automatically construct different conformations depending on the symmetry of the substituent.
-These will be run in subdirectories named 'Cf1', 'Cf2', etc.
 
 In general, AARON will also automatically detect and rotate any rotatable substituent on the catalyst/ligand (regardless of whether we added it or not!).
