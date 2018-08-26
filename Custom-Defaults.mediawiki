@@ -1,0 +1,136 @@
+=IN PROGRESS=
+Default levels of theory, etc. can be specified in $QCHASM/Aaron/.aaronrc and $HOME/.aaronrc.
+
+In the previous tutorials, we relied on the defaults in $QCHASM/Aaron/.aaronrc to avoid having to specify many different keywords.
+
+We could, of course, list values for all keywords.
+
+For instance, if the contents of $QCHASM/Aaron/.aaronrc are as follows:
+<pre>
+gen=/home/group/wheeler/basis/
+Default
+    solvent=Dichloromethane
+    solvent_model=PCM
+    temperature=298
+    low_method=PM6
+    method=B97D
+    basis=def2tzvp
+    denfit=1
+    charge=0
+    mult=1
+    wall=12
+    n_procs=20
+    short_wall=2
+    short_procs=2
+</pre>
+
+then the following two input files are equivalent:
+<pre>
+reaction_type=Allylation
+template=NN-dioxide_example
+charge=1
+method=b97d
+denfit=true
+basis=6-31G
+&Ligands
+Cat1: 18=F 21=F
+&
+</pre>
+
+<pre>
+reaction_type=Allylation
+template=NN-dioxide_example
+charge=1
+solvent=Dichloromethane
+solvent_model=PCM
+temperature=298
+low_method=PM6
+method=b97d
+denfit=true
+basis=6-31G
+charge=0
+mult=1
+wall=12
+n_procs=20
+short_wall=2
+short_procs=2
+&Ligands
+Cat1: 18=F 21=F
+&
+</pre>
+
+One can also specify custom default levels of theory for different types of reactions, thus greatly simplifying AARON input files.
+
+The most obvious of these is to define default levels of theory for transition metal catalyzed reactions.
+
+For instance, suppose you put the following in either $QCHASM/Aaron/.aaronrc or $HOME/.aaronrc:
+<pre>
+gen=/scratch/group/wheeler/basis
+Default
+    solvent=gas
+    temperature=298
+    low_method=PM6
+    method=M062X
+    basis=6-31G
+    denfit=0
+    charge=0
+    mult=1
+    wall=24
+    n_procs=20
+    short_wall=2
+    short_procs=2
+
+TM_Default
+    solvent=gas
+    temperature=298
+    low_method=PM6
+    method=M06
+    basis=tm lanl2dz
+    basis=6-31G
+    ecp=tm lanl2dz
+    denfit=1
+    charge=0
+    mult=1
+    wall=48
+    n_procs=20
+    short_wall=2
+    short_procs=2
+</pre>
+
+You can then invoke the 'TM_Defaults' ('''Note that this is case-sensitive!''') in an input file using:
+ custom=TM_Default
+
+For example, the following input files are equivalent:
+<pre>
+reaction_type=Ir-Indole
+template=CH3
+custom=TM_Default
+charge=1
+mult=1
+&Ligands
+Lig1: None
+&
+&Substrates
+Sub3: 25=CF3
+&
+</pre>
+
+<pre>
+reaction_type=Ir-Indole
+template=CH3
+solvent=gas
+low_method=PM6
+method=M06
+basis=tm LanL2DZ
+ecp=tm LanL2DZ
+basis=6-31G**
+denfit=0
+charge=1
+mult=1
+&Ligands
+Lig1: None
+&
+&Substrates
+Sub3: 25=CF3
+&
+</pre>
