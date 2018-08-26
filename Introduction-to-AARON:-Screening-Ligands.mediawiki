@@ -4,7 +4,7 @@ The simplest and most common way to use AARON is to predict stereoselectivities 
 
 This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each, we'll use an existing TS library (see the current structures available in the [http://catalysttrends.org/Aaron/ts_library.php TS Library]). See [[Building a TS Library]] for instructions on building your own TS library.
 
-For all of these examples, we'll use a simplified version of an organocatalyzed allylation reaction (see REF).
+For all of these examples, we'll use a simplified version of an organocatalyzed allylation reaction.
 This is a simple reaction with a single, well-defined elementary step that is stereocontrolling.
 The structures in the TS library for this reaction are catalyzed by 2,2'-bipyridine-N,N'-dioxide.
 For this reaction, one should consider a total of 10 TS structures: 5 leading to the (R)-alcohol and 5 leading to (S), which correspond to different arrangements of the substrate and catalyst around a hexacoordinate silicon.
@@ -124,16 +124,54 @@ Aaron finished, terminated normally
 
 At this point, relative and absolute energies, free energies, etc. of all computed structures should be listed in 
  example1_thermo.dat
+
+After running this example, the contents of example1_thermo.dat should be as follows:
+<pre>
+Available thermochemical data for Cat1 (T = 298 K):
+Cat1:
+Relative thermochemistry (kcal/mol)
+               E         H   G(RRHO)G(quasi-RRHO)
+ee         64.7%     64.8%     58.2%     61.5%
+R
+--------------------------------------------------
+ts2          0.0       0.0       0.0       0.0
+--------------------------------------------------
+
+S
+--------------------------------------------------
+ts1          4.0       3.7       3.1       3.4
+--------------------------------------------------
+ts2          1.2       1.2       1.0       1.1
+--------------------------------------------------
+ts3          1.5       1.5       1.5       1.5
+--------------------------------------------------
+
+Absolute thermochemistry (hartees)
+                  E            H      G(RRHO)G(quasi-RRHO)
+R
+------------------------------------------------------------
+ts2    -2515.735168 -2515.371022 -2515.454833 -2515.451130
+
+S
+------------------------------------------------------------
+ts1    -2515.728864 -2515.365100 -2515.449836 -2515.445739
+ts2    -2515.733247 -2515.369098 -2515.453211 -2515.449337
+ts3    -2515.732815 -2515.368654 -2515.452449 -2515.448810
+</pre>
+
+The first table contains energies (E), 0K enthalpies (H), and free energies (computed both using the RRHO approximation and Grimme's quasi-RRHO approximation) relative to the lowest-lying TS structure (in this case R/TS2) all in kcal/mol.
+
+The predicted ee's based on a Boltzmann weighting of the energies, enthalpies, and free energies are listed at the top of this table.
+
+The second table contains the corresponding absolute energies, enthalpies, and free energies in hartree. 
+
 The optimized geometries can be found in
  Cat1/Cat1_XYZ
-If you wish to gather all coordinates, run the utility <code>print_SI</code>:
- print_SI example1.in
-This will generate a single text file containing all optimized coordinates.  This, combined with the thermo.dat file should be included as Supporting Information.
 
 ===Notes on Restarting AARON===
-AARON can be killed and restarted without issue.
+AARON can be killed and restarted without issue, '''as long as it is sleeping.'''
 AARON writes it's current state to a hidden file called .status after each 5 minute update.
-As such, it's best to kill AARON when 'sleeping' to avoid killing AARON while it is in the middle of writing this file.
+As such, avoid killing AARON while it is in the middle of writing this file.
 AARON uses .status when restarted.
 Because of this, if you decide to delete previous AARON files and 'start over' in a given directory, '''make sure you also delete .status!'''
 
