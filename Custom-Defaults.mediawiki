@@ -1,4 +1,3 @@
-=IN PROGRESS=
 Default levels of theory, etc. can be specified in $QCHASM/Aaron/.aaronrc and $HOME/.aaronrc.
 
 In the previous tutorials, we relied on the defaults in $QCHASM/Aaron/.aaronrc to avoid having to specify many different keywords.
