@@ -40,17 +40,6 @@ AARON can also screen multiple catalysts/ligands over multiple substrates.
 
 We will consider the same two substrates as in Example 1, but now we will make predictions for  bi-isoquinoline-N,N'-dioxide and a fluorinated analogue.
 
-Note that AARON will actually make predictions for '''six different systems'''.
-First, it will compute all TS structures for the '''new catalysts''' with the '''original substrate''' found in the TS library:
- Cat3/Cat3
- Cat4/Cat4
-
-It will then use these structures as templates for the two new catalysts applied to the two new substrates formed by performing the requested substitutions:
- Cat3/Cat3-Sub1
- Cat3/Cat3-Sub2
- Cat4/Cat4-Sub1
- Cat4/Cat4-Sub2
-
 ==AARON Input File==
 <pre>
 reaction_type=Allylation
@@ -74,6 +63,25 @@ Sub2: 14=F
 &
 </pre>
 
-In general, AARON will also automatically detect and rotate any rotatable substituent on the catalyst/ligand (regardless of whether we added it or not!).
+Note that AARON will actually make predictions for '''six different systems'''.
+First, it will compute all TS structures for the '''new catalysts''' with the '''original substrate''' found in the TS library:
+ Cat3/Cat3
+ Cat4/Cat4
 
-For the substrate, only '''newly added substituents''' will be rotated.
+It will then use these structures as templates for the two new catalysts applied to the two new substrates formed by performing the requested substitutions:
+ Cat3/Cat3-Sub1
+ Cat3/Cat3-Sub2
+ Cat4/Cat4-Sub1
+ Cat4/Cat4-Sub2
+
+==Notes on Rotamers==
+In general, AARON will also automatically detect and rotate any rotatable substituent on the catalyst/ligand (regardless of whether you added it or not!).
+
+For the substrate, however, only '''newly added substituents''' will be rotated.
+This has important implications when you replace equivalent hydrogens.
+
+For instance, suppose you have a TS library with a Me group on the substrate.
+If you want to make predictions for a benzyl group at this position, your first instinct might be to request that AARON replace one of the hydrogens of the Me group with Ph.
+However, this will result in AARON only considering rotamers '''of the added Ph group.'''
+In reality, you will want to consider the rotamers of the new benzyl group.
+As such, in such cases you should request that AARON replace the Me group with Bn.
