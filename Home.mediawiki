@@ -14,7 +14,7 @@ If you need help or have questions/comments about either AaronTools or AARON, pl
 * [[Getting Started with AARON]]
 * [[Introduction to AARON: Screening Ligands]]
 * [[Using Screen]]
-* [[Transition Metal Catalyzed Reactions]]
 * [[Screening Substrates]]
+* [[Transition Metal Catalyzed Reactions]]
 * [[Building a TS Library]]
 * [[Multi-step Reactions]]
