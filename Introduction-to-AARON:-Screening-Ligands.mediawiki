@@ -222,8 +222,7 @@ method=b97d
 denfit=true
 basis=6-31G
 &Ligands
-Cat1: ligand=bi-isoquinoline-NN-dioxide
-Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
+Cat1: 18=F 21=F
 &
 </pre>
 
@@ -236,6 +235,49 @@ Because AARON will have already finished the originally requested computations, 
 By deleting .status, AARON will re-check all files and find that it still needs to run these single point energies.
 
 The resulting _thermo.dat file will contain the following:
+<pre>
+Available thermochemical data for Cat1 (T = 298 K):
+Cat1:
+Relative thermochemistry (kcal/mol)
+                                                                  High level
+                                                  ------------------------------------------
+               E         H   G(RRHO)G(quasi-RRHO)        E'        H'  G(RRHO)'G(quasi-RRHO)'
+ee         64.1%     64.3%     57.7%     61.0%     93.7%     93.2%     89.8%     91.6%
+R
+--------------------------------------------------------------------------------------------
+ts2          0.0       0.0       0.0       0.0       0.0       0.0       0.0       0.0
+--------------------------------------------------------------------------------------------
+
+S
+--------------------------------------------------------------------------------------------
+ts1          4.0       3.7       3.1       3.4       3.1       2.9       2.3       2.6
+--------------------------------------------------------------------------------------------
+ts2          1.2       1.2       1.0       1.1       2.4       2.4       2.2       2.3
+--------------------------------------------------------------------------------------------
+ts3          1.4       1.5       1.5       1.4       2.7       2.7       2.7       2.7
+--------------------------------------------------------------------------------------------
+
+Absolute thermochemistry (hartees)
+                                                                                High level
+                                                            --------------------------------------------------
+                  E            H      G(RRHO)G(quasi-RRHO)           E'           H'     G(RRHO)'G(quasi-RRHO)'
+R
+--------------------------------------------------------------------------------------------------------------
+ts2    -2515.735168 -2515.371022 -2515.454833 -2515.451130 -2517.010993 -2516.646847 -2516.730658 -2516.726955
+
+S
+--------------------------------------------------------------------------------------------------------------
+ts1    -2515.728864 -2515.365100 -2515.449836 -2515.445739 -2517.005989 -2516.642225 -2516.726961 -2516.722863
+ts2    -2515.733247 -2515.369098 -2515.453211 -2515.449337 -2517.007188 -2516.643039 -2516.727152 -2516.723278
+ts3    -2515.732860 -2515.368699 -2515.452494 -2515.448855 -2517.006653 -2516.642492 -2516.726287 -2516.722647
+</pre>
+
+Again, there is a table of relative energies, enthalpies, etc. and absolute energies, enthalies, etc. at both the level of theory used for the optimizations and the higher-level single points.
+The corresponding ee's are also printed, again based on a Boltzmann weighting of all TS structures.
+
+The first four columns display the energies, etc. for the level of theory used for the optimizations.
+The last four columns display energies, etc. for the higher level single points.
+In the case of the enthalpies and free energies, these are computed as the electronic energy from the higher-level single point plus the enthalpy or free energy correction from the level of theory used for the optimizations.
 
 ==Example 3: Multiple Ligands and Conformations==
 Next, let's add an additional catalyst to the input file from Example 1 above.
@@ -266,6 +308,11 @@ AARON will perform a hierarchical search of the two conformers of the two Ph gro
 As such, under each directory (e.g. Cat2/R/ts2) it will create sub-directories for four conformations (Cf1-4).
 Some of these conformers will not start until other conformations are completed, so the status screen will show a list of jobs that are awaiting other jobs to finish.
 If two conformers are the same (based on the RMSD), then AARON will kill any running job for one of the duplicate conformations and provide a list of 'Repeated conformers' on the status screen.
+<pre>
+Repeated conformers:
+ Cat2/S/ts2/Cf4
+ Cat2/S/ts3/Cf4
+</pre>
 
 Once completed, the relative and absolute thermochemistry for each catalyst (Cat1 and Cat2) will be listed in example1_thermo.dat.
 
