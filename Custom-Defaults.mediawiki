@@ -1,3 +1,4 @@
+=Defaults=
 Default levels of theory, etc. can be specified in $QCHASM/Aaron/.aaronrc and $HOME/.aaronrc.
 
 In the previous tutorials, we relied on the defaults in $QCHASM/Aaron/.aaronrc to avoid having to specify many different keywords.
@@ -58,6 +59,7 @@ Cat1: 18=F 21=F
 &
 </pre>
 
+=Custom Defaults=
 One can also specify custom default levels of theory for different types of reactions, thus greatly simplifying AARON input files.
 
 The most obvious use of this approach is to define default levels of theory for transition metal catalyzed reactions.
