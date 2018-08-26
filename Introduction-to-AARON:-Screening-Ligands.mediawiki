@@ -20,7 +20,8 @@ First, let's consider the case screening a substituted version of the ligand/cat
 
 We'll make predictions for a substituted bipyridine-N,N'-dioxide in which we've replaced hydrogen atoms 18 and 21 of the ligand with F.
 
-'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!'''  
+'''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!''' 
+(e.g. 'L18' and 'L21' in the image above. 
 
 ===AARON Input File===
 <pre>
