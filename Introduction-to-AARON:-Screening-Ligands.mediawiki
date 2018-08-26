@@ -199,6 +199,7 @@ AARON is designed to run continuously, so it is best to run AARON using screen o
 
 ===Other things to watch out for===
 '''Do not''' run multiple AARON jobs from a single directory.
+
 Furthermore, '''do not''' run any AARON job in a sub-directory of any other AARON job.
 
 ==Example 2: Higher-level single point energies==
