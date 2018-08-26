@@ -52,6 +52,7 @@ Default
     short_procs=2
 </pre>
 '''Note''': Currently, 'Default' must appear at the '''start of the line''' with no leading spaces!
+
 The first line specifies the path to basis set files for 'gen' basis sets.
 Even if you don't plan to use gen basis sets, just put some path here.
 
@@ -126,7 +127,7 @@ TM_Default
     short_wall=2
     short_procs=2
 </pre>
-'''Note''': As with 'Default' above, 'TM_default' must appear at the start of the line with no leading spaces.
+'''Note''': Both 'Default' and 'TM_Default' must appear at the start of the line with no leading spaces.
 
 For the basis keyword, 'tm' is shorthand for any transition metal.  If no elements are specified (e.g. basis=6-31G), then this basis will be applied to all non-transition-metal atoms.
 
