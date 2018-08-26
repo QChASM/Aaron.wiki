@@ -58,8 +58,8 @@ method=b97d
 denfit=true
 basis=6-31G
 &Ligands
-Cat1: ligand=bi-isoquinoline-NN-dioxide
-Cat2: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
+Cat3: ligand=bi-isoquinoline-NN-dioxide
+Cat4: ligand=bi-isoquinoline-NN-dioxide 14=F 17=F
 &
 &Substrates
 Sub1: 14=CN
