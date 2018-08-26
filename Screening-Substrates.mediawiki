@@ -5,7 +5,9 @@ This can be done for any substrate that can be formed by '''performing substitut
 The substitutions are specified within the a '&Substrates' section of the AARON input file.
 
 We will again use the bipyridine-N,N'-dioxide catalyzed allylation of aromatic aldehydes as an example.
-This time, however, we'll consider substituted benzaldehydes as the substrate.
+This time, however, we'll consider benzaldehydes with substitutions at atom 14:
+
+[[https://github.com/QChASM/Aaron/blob/master/images/Allylation_RTS2.png|width=400px]]
 
 ==AARON Input File==
 Note that you need always to specify '''at least one ligand'''.
@@ -35,9 +37,13 @@ Sub2: 14=F
 
 ==Example 2: Screening multiple ligands over multiple substrates==
 AARON can also screen multiple catalysts/ligands over multiple substrates.
-For instance, you could screen a set of 10 catalysts over six substrates, providing a total of 60 predictions for each combination.
 
-We will consider the same two substrates as in Example 1, but now, in addition to computing TS structures for the built-in substrate (which is done automatically), we will also make predictions for two substituted benzaldehydes.
+We will consider the same two substrates as in Example 1, but now we will make predictions for  bi-isoquinoline-N,N'-dioxide and a fluorinated analogue.
+
+Note that AARON will actually make predictions for '''six different systems'''.
+First, it will compute all TS structures for the '''new catalysts''' with the '''original substrate''' found in the TS library.
+It will then use these structures as templates for the two new catalysts applied to the two new substrates formed by performing the requested substitutions.
+
 ===AARON Input File===
 <pre>
 reaction_type=Allylation
