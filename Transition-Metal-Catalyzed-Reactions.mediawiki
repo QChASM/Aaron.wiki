@@ -4,6 +4,8 @@ The only difference is that you need to include additional keywords to define th
 
 For example, below is an example AARON input file for an Ir-catalyzed CH functionalization.  There are two TS structures (ts2 and ts3) corresponding to the activation of two different CH bonds.
 
+TS structures can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Indole_CH_functionalization&Template=CH3 here].
+
 The input file below requests that these two TS structures be optimized for a substrate in which at 25 (the carbond of a Me group) be replaced by CF3.
 
 ==AARON Input File==
