@@ -8,7 +8,7 @@ TS structures can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reac
 
 The input file below requests that these two TS structures be optimized for a substrate in which at 25 (the carbond of a Me group) be replaced by CF3.
 
-[[https://github.com/QChASM/Aaron/blob/master/images/Ir-Indole.jpg|width=400px]]
+[[https://github.com/QChASM/Aaron/blob/master/images/Ir-Indole.JPG|width=400px]]
 
 ==AARON Input File==
 <pre>
