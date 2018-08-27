@@ -6,7 +6,7 @@ For example, below is an example AARON input file for an Ir-catalyzed CH functio
 
 TS structures can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Indole_CH_functionalization&Template=CH3 here].
 
-The input file below requests that these two TS structures be optimized for a substrate in which at 25 (the carbond of a Me group) be replaced by CF3.
+The input file below requests that these two TS structures be optimized for a substrate in which atom 25 (the carbon of a Me group) be replaced by CF3.
 
 [[https://github.com/QChASM/Aaron/blob/master/images/Ir-Indole.JPG|width=400px]]
 
