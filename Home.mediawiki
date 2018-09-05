@@ -1,6 +1,7 @@
 AARON is a toolkit written using [http://github.com/QChASM/AaronTools/wiki AaronTools] for automating the geometry optimization of TS structures for organic and organometallic reactions using Gaussian (G09 or G16).
 
-'''Note''': We are still fixing some bugs and working on the documentation, so we ask that people delay downloading Aaron and AaronTools until we have finalized this work.  Hopefully this will occur by the end of August.
+'''Note''': There are still some bugs with AARON and AaronTools that we are working on.
+If you notice any abnormal behavior, please contact us at catalysttrends@uga.edu.
 
 The tutorials below will walk you through setting up AARON as well as routine tasks.
 
