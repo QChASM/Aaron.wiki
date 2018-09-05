@@ -42,6 +42,9 @@ For the key atoms, the atom numbers are relative numbers for the ligand.
 
 For example, the comment line for the structure below is as follows:
  F:19-25;2-15 C:25 L:26-47 K:1,2
+
+[[https://github.com/QChASM/Aaron/blob/master/images/Allylation_RTS2.png|width=400px]]
+
 In particular, we are requesting that AARON freeze the 2-15 and 19-25 bonds and denoting that atom 25 (Si) is the central atom, the ligand is atoms 26-47 (absolute atom numbering), and the two key atoms are 1 and 2 (Ligand atom numbering).
 
 ====Transition Metal Catalyzed Reactions====
@@ -63,12 +66,12 @@ Then put your XYZ files organized in whatever subdirectories you want under this
 
 For enantioselective reactions, AARON will expect subdirecties called 'R' and 'S.'
 For example, for the example [https://github.com/QChASM/Aaron/tree/master/TS_geoms/Allylation/NN-dioxide_example here] we have the following directory structure:
-R/
- ts1.xyz
-S/
- ts1.xyz
- ts2.xyz
- ts3.xyz
+ R/
+  ts1.xyz
+ S/
+  ts1.xyz
+  ts2.xyz
+  ts3.xyz
 
 If you do not have a selective reaction, you can put the XYZ files directly under the template directory (as done [https://github.com/QChASM/Aaron/tree/master/TS_geoms/Indole_CH_functionalization/CH3 here]).
 
