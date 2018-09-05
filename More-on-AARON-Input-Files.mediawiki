@@ -98,7 +98,7 @@ TM_Default
     short_procs=2
 </pre>
 
-You can then invoke the 'TM_Defaults' ('''Note that this is case-sensitive!''') in an input file using:
+You can then invoke the 'TM_Default' ('''Note that this is case-sensitive!''') in an input file using:
  custom=TM_Default
 
 For example, the following input files are equivalent:
