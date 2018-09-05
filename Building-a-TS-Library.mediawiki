@@ -1,30 +1,27 @@
 =IN PROGRESS=
-==Symmetry==
-AARON will automatically search rotamers of any substituent on the ligand as long as that substituent is in the substituent library.
-It will also search rotamers of any substituent '''added to the substrate.'''
-As such, it is typically best to build the TS library with a trimmed down version of the substrate, and then specify in the input file that AARON should add the substituents.
-
-'''Rotamers are only considered for the newly formed bond!'''
-
-[For example, substituting one H of a methyl group with Ph (to make a benzyl group) will break the symmetry of the methyl group, but AARON will not know to search for the rotamers of the benzyl group (only the added Ph).  
-Therefore, it is preferable to completely replace the methyl group with benzyl, in which case AARON will automatically explore X rotamers of this group.
-
+=Overview=
 AARON relies on a library of pre-computed TS structures for a given reaction.
 These pre-computed TS structures are typically for a representative model catalyst/substrate.
 AARON then computes analogous structures for new catalysts/ligands or substrates as specified in the AARON input file, allowing the user to make predictions of selectivities, etc. for other ligands and substrates.
 
 AARON comes with [http://catalysttrends.org/Aaron/ts_library.php TS libraries] for several reactions.
 
+=Constructing a TS Library for a single elementary step=
 The first step in applying AARON to a new reaction is constructing a TS library.
 An ideal TS library should include all reasonable low-lying transition states for the reaction.
 This requires the user to manually explore different configurations and relative orientations of the substrate and catalyst.
 Note that even if a given configuration is relatively high in energy for a given catalyst does not mean it will be necessarily unimportant for other catalysts being screened.
 
-'''Note 1: Keep atom ordering consistent'''  It is important to keep the atom ordering as consistent as possible in the TS structures.  If these are previously-computed structures (or those taken from the SI of another paper), this might require you to reorder atoms manually.
+==For simple reactions in which you only have one conformation per TS structure==
+1. Save XYZ files for all TS structures, named tsXXX.xyz (e.g. ts1.xyz, ts2.xyz, etc.)
 
-'''Note 2: Put substrate atoms first, then the transition metal, then the catalyst/ligand atoms''' It is vital that all substrate atoms come first, then the metal center, then any ligand atoms.
+2.Re-order atoms in these XYZ files using the AaronTools convention: Substrate atoms, then metal center (if it exists), then ligand/catalyst atoms.
+It is recommended that you keep atom ordering as consistent as possible across different TS structures.
+'''It is mandatory that any atom being replaced have the same number in all TS structures.'''
 
-'''Note 3: All TS structures must be named tsxxx, and all intermediates minxxx''' Typically, xxx will be numbers (e.g. ts1.xyz, ts2.xyz, etc)
+3. For each XYZ file, specify the atoms involved in any forming/breaking bonds that need to be constrained in step 2 (this sometimes requires some trial and error) on the comment line:
+
+For example, 
 
 ===Directory Structure===
 Personal TS libraries should be located in
