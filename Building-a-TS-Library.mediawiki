@@ -12,16 +12,18 @@ An ideal TS library should include all reasonable low-lying transition states fo
 This requires the user to manually explore different configurations and relative orientations of the substrate and catalyst.
 Note that even if a given configuration is relatively high in energy for a given catalyst does not mean it will be necessarily unimportant for other catalysts being screened.
 
+The simplest way to see how to construct a TS library is to browse the files in <code>$QCHASM/Aaron/TS_geoms</code>.  You can also browse them [https://github.com/QChASM/Aaron/tree/master/TS_geoms here].
 ==For simple reactions in which you only have one conformation per TS structure==
 1. Save XYZ files for all TS structures, named tsXXX.xyz (e.g. ts1.xyz, ts2.xyz, etc.)
 
-2.Re-order atoms in these XYZ files using the AaronTools convention: Substrate atoms, then metal center (if it exists), then ligand/catalyst atoms.
+2. Re-order atoms in these XYZ files using the AaronTools convention: Substrate atoms, then metal center (if it exists), then ligand/catalyst atoms.
 It is recommended that you keep atom ordering as consistent as possible across different TS structures.
-'''It is mandatory that any atom being replaced have the same number in all TS structures.'''
+'''It is mandatory that any atom that will be substituted has the same number in all TS structures.'''
+For instance, if you plan on replacing a Me group on the substrate, the carbon atom of that Me group (and preferably the hydrogens as well) must be the same atom number in all structures.
 
 3. For each XYZ file, specify the atoms involved in any forming/breaking bonds that need to be constrained in step 2 (this sometimes requires some trial and error) on the comment line:
 
-For example, 
+For example, to constrain atoms 
 
 ===Directory Structure===
 Personal TS libraries should be located in
