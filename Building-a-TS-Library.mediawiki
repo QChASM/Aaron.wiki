@@ -38,7 +38,12 @@ For example, the comment line for the structure below is as follows:
  F:19-25;2-15 C:25 L:26-47 K:1,2
 In particular, we are requesting that AARON freeze the 2-15 and 19-25 bonds and denoting that atom 25 (Si) is the central atom, the ligand is atoms 26-47 (absolute atom numbering), and the two key atoms are 1 and 2 (Ligand atom numbering).
 
-===Completing Library===
+====Transition Metal Catalyzed Reactions====
+For transition metal catalyzed reactions the only required information on the comment line of each XYZ file are the frozen bonds:
+ F:4-33;23-4;
+All other information (central atom, key atoms, ligand atoms, etc.) will be automatically detected by AARON.
+
+===Saving the Library===
 Once all XYZ files are prepared, create a directory in 
  $HOME/Aaron_libs/TS_geoms
 corresponding to the reaction (i.e. allylation).
