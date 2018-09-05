@@ -1,4 +1,3 @@
-=IN PROGRESS=
 =Overview=
 AARON relies on a library of pre-computed TS structures for a given reaction.
 These pre-computed TS structures are typically for a representative model catalyst/substrate.
