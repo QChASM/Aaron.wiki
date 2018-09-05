@@ -18,7 +18,11 @@ The simplest way to see how to construct a TS library is to browse the files in 
 For systems in which you do not have to manually specify any conformations (e.g. ring flips, etc), we can use the TS library [https://github.com/QChASM/Aaron/tree/master/TS_geoms/Allylation/NN-dioxide_example here] as an example.
 
 ===Preparing XYZ files===
-1. Save XYZ files for all TS structures and name them tsXXX.xyz (e.g. ts1.xyz, ts2.xyz, etc.)
+1. Save XYZ files for all TS structures and name them tsXXX.xyz:
+ ts1.xyz
+ ts2.xyz
+ ts3.xyz
+ ...
 
 2. Re-order atoms in these XYZ files using the AaronTools convention: Substrate atoms, then metal center (if it exists), then ligand/catalyst atoms.
 It is recommended that you keep atom ordering as consistent as possible across different TS structures.
