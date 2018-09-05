@@ -24,6 +24,8 @@ For systems in which you do not have to manually specify any conformations (e.g.
  ts3.xyz
  ...
 
+These can be numbered/named however you want, but the names '''must start with ts'''.
+
 2. Re-order atoms in these XYZ files using the AaronTools convention: Substrate atoms, then metal center (if it exists), then ligand/catalyst atoms.
 It is recommended that you keep atom ordering as consistent as possible across different TS structures.
 '''It is mandatory that any atom that will be substituted has the same number in all TS structures.'''
