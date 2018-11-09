@@ -1,0 +1,6 @@
+Aaron provides a utility, <code>print_SI</code>, for collecting coordinates for all structures studied.
+Simply run
+<pre> print_SI my_aaron_project.in </pre>
+where <code>my_aaron_project.in</code> is the Aaron input file for the reaction studied.
+
+The coordinates will automatically be saved to <code>SI_geometries.xyz</code> in the current directory, but a specific output file may be specified using the <code>-o</code> or <code>--output</code> flag.
