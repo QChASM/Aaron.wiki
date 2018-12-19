@@ -16,11 +16,6 @@ This ligand can be just the ligand present in the TS library ('None') or some ne
 The input file below will request all TS structures be computed for the allylation of substituted benzaldehyde for substrates constructed by replacing atom 14 with CN and F using the ligand present in the TS library (bipyridine-N,N'-dioxide):
 <pre>
 reaction_type=Allylation
-template=NN-dioxide
-method=b97d
-basis=6-31G
-charge=1
-reaction_type=Allylation
 template=NN-dioxide_example
 charge=1
 method=b97d
@@ -42,11 +37,6 @@ We will consider the same two substrates as in Example 1, but now we will make p
 
 ==AARON Input File==
 <pre>
-reaction_type=Allylation
-template=NN-dioxide
-method=b97d
-basis=6-31G
-charge=1
 reaction_type=Allylation
 template=NN-dioxide_example
 charge=1
