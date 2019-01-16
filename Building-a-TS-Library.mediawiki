@@ -32,7 +32,7 @@ For instance, if you plan on replacing a Me group on the substrate, the carbon a
 
 3. For each XYZ file, information about the structure must be provided on the comment line, including:
  F: bonds that must be constrained during step 2 (this sometimes requires some trial and error)
- C: Reaction center is it exists.  For transition metals, this is not required since the metal will be detected automatically.  For non-metal catalyzed reactions that still have a metal-like atom to which the catalyst binds, specifying the central atom will generally make it easier for AARON to map new catalysts/ligands
+ C: Reaction center is it exists.  For transition metals, this is not required since the metal will be detected automatically.  For non-metal catalyzed reactions that still have a metal-like atom to which the catalyst binds, specifying the central atom will generally make it easier for AARON to map new catalysts/ligands. Note that this atom should come directly before the ligand section.
  L: Atom range for the ligand atoms; for transition-metal catalyzed reactions this is not required.
  K: List of 'key atoms' that directly bind the substrate '''using the relative atom numbers for the ligand.'''
 
