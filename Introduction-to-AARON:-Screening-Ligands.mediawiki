@@ -210,14 +210,12 @@ The ability to compute ab initio single points using Gaussian as well as single 
 ===AARON Input File===
 <pre>
 reaction_type=Allylation
-template=NN-dioxide
+template=NN-dioxide_example
 method=b97d
 basis=6-31G
 high_method=wb97xd
 high_basis=def2tzvp
 charge=1
-reaction_type=Allylation
-template=NN-dioxide_example
 charge=1
 method=b97d
 denfit=true
@@ -394,12 +392,10 @@ We'll run both the unsubstituted case and that with atoms 14 and 17 replaced wit
 ===AARON Input File===
 <pre>
 reaction_type=Allylation
-template=NN-dioxide
+template=NN-dioxide_example
 method=b97d
 basis=6-31G
 charge=1
-reaction_type=Allylation
-template=NN-dioxide_example
 charge=1
 method=b97d
 denfit=true
