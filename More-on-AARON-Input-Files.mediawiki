@@ -147,6 +147,8 @@ The following can be set in the AARON input file:
  high_method=[DFT functional used for single point energy (Step5)]
  high_basis=[basis set used for single point energy (Step5)]
  high_ecp=[ecp used for single point energy (Step5)]
+ high_solvent=[solvent used for single point energy (Step5)]
+ high_solvent_model=[solvent model used for single point energy (Step5)]
  low_method=[either DFT functional or semi-empirical method used for Step1]
  low_basis=[if low_method is a DFT functional, then you must specify the basis set used for Step1]
  temperature=[temperature in K]
@@ -165,3 +167,4 @@ The following can be set in the AARON input file:
  wall=[walltime in hours for steps2-5]
  short_procs=[number of cores for step1]
  short_wall=[walltime in hours for step1]
+ submission_template=[path to a template job file to use instead of AaronTools/template.job]
