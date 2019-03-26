@@ -134,3 +134,13 @@ For the basis keyword, 'tm' is shorthand for any transition metal.  If no elemen
 ==6. Run Tests==
  cd $QCHASM/Aaron/test
  ./test_full_install.t
+
+=Running Aaron=
+First, create a new directory somewhere *outside* of the $QChASM or ~/Aaron_libs directories, eg:
+<pre>
+$ mkdir ~/screening_ligands_example
+$ cd ~/screening_ligands_example
+</pre>
+Aaron should not be run inside the $QChASM or ~/Aaron_libs directories. 
+
+Then follow along with the next section of the tutorial, [[Introduction to AARON: Screening Ligands]].
