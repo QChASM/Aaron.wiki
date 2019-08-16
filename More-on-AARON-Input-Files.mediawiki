@@ -168,3 +168,10 @@ The following can be set in the AARON input file:
  short_procs=[number of cores for step1]
  short_wall=[walltime in hours for step1]
  submission_template=[path to a template job file to use instead of AaronTools/template.job]
+
+==Workflow Options== 
+ reaction_type=[name of a TS library]
+ template=[name of template for the specified TS library]
+ input_conformers_only=[0|1. Controls whether or not to do a conformer search. Default: 0//do conformer search]
+ full_conformers=[0|1. Controls whether or not to do hierarchical conformer search. Default: 0//do hierarchical search]
+ multistep-[0|1. Whether the reaction is multistep or single-step. Default: 0//single step]  
