@@ -2,13 +2,13 @@ Using AARON for transition metal catalyzed reactions is very similar to the orga
 
 The only difference is that you need to include additional keywords to define the basis set and ECP for the metal.
 
-For example, below is an example AARON input file for an Ir-catalyzed CH functionalization.  There are two TS structures (ts2 and ts3) corresponding to the activation of two different CH bonds.
+Below is an example AARON input file for an Ir-catalyzed C-H functionalization. There are two TS structures (ts2 and ts3) corresponding to the activation of two different C-H bonds.
 
 TS structures can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Indole_CH_functionalization&Template=CH3 here].
 
-The input file below requests that these two TS structures be optimized for a substrate in which atom 25 (the carbon of a Me group) be replaced by CF3.
+The input file below requests that these two TS structures be optimized for a substrate in which atom 25 (the carbon of the methyl group on acetate) be replaced by CF3. Atom numbering is shown below:
 
-[[https://github.com/QChASM/Aaron/blob/master/images/Ir-Indole.JPG|width=400px]]
+[[https://github.com/QChASM/Aaron/blob/master/images/Ir-indole.png|width=540px]]
 
 ==AARON Input File==
 <pre>
@@ -31,5 +31,5 @@ Sub3: 25=CF3
 &
 </pre>
 
-Above, 'basis=6-31G**' requests that all non-metal atoms use the 6-31G** basis set, while 'basis=tm LANL2DZ' and 'ecp=tm LANL2DZ' requests that the LANL2DZ basis set and ECP be used for all transition metals ('tm').
-Alternatively, one could specify 'basis=Ir LANL2DZ' and 'ecp=Ir LANL2DZ' instead of using the generic alias 'tm'.
+Above, <code>basis=6-31G**</code> requests that all non-metal atoms use the 6-31G** basis set, while <code>basis=tm LANL2DZ</code> and <code>ecp=tm LANL2DZ</code> requests that the LANL2DZ basis set and ECP be used for all transition metals (<code>tm</code>).
+Alternatively, one could specify <code>basis=Ir LANL2DZ</code> and <code>ecp=Ir LANL2DZ</code> instead of using the generic alias <code>tm</code>.
