@@ -10,17 +10,17 @@ However, for these examples we will compute '''only the four lowest-lying TS str
 
 The lowest-lying TS structure (R/ts2) is shown below:
 
-[[https://github.com/QChASM/Aaron/blob/master/images/Allylation_RTS2.png|width=400px]]
+[[https://github.com/QChASM/Aaron/blob/master/images/Allylation_RTS2.png|width=540px]]
 
 The other three structures in this library can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
 
 ==Example 1: Making substitutions on an existing ligand==
 First, let's consider the case screening a substituted version of the ligand/catalyst found in the TS library.  
 
-We'll make predictions for a substituted bipyridine-N,N'-dioxide in which we've replaced hydrogen atoms 18 and 21 of the ligand with F.
+We'll make predictions for a substituted bipyridine-N,N'-dioxide in which we've replaced hydrogen atoms 18 and 21 of the ligand with fluorine (named F in the [http://catalysttrends.org/AaronTools/substituents.php substituent library]).
 
 '''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!''' 
-(e.g. 'L18' and 'L21' in the image above. 
+(e.g. 'L18' and 'L21' in the image above). 
 
 ===AARON Input File===
 <pre>
@@ -34,7 +34,7 @@ basis=6-31G
 Cat1: 18=F 21=F
 &
 </pre>
-The reaction_type and template keywords are required, as is the 'Ligands' section.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc
+The reaction_type and template keywords are required, as is the 'Ligands' section.  All other keywords are optional, and will default to the values found in $HOME/.aaronrc (if it exists) or $QCHASM/Aaron/.aaronrc, or to values we have set in AARON's code. 
 
 This input file requests that we use the TS structures from 
  $QCHASM/Aaron/TS_geoms/Allylation/NN-dioxide_example
@@ -43,14 +43,14 @@ The only keywords are the charge, denfit, method, and basis set.
 We need to specify the charge (+1), since the default charge in $QCHASM/Aaron/.aaronrc is neutral (charge = 0).
 We will use B97D (method=B97) with density fitting (denfit=true) and 6-31G basis set (basis=6-31G) to ensure that this examples runs quickly.
 
-The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with F atoms .
+The input file above requests that Aaron compute all 4 TS structures found in the TS library for the catalyst Cat1 constructed by replacing atoms 18 and 21 of the ligand present in the TS library with fluorine atoms.
 
-Note that we can use any name we'd like to specify the ligands/catalysts (i.e. Lig19, cat19a, etc).
+Note that we can use any name we'd like to specify the ligands/catalysts (i.e. Lig19, cat19a, Dog19, etc).
 
 Save the above input file to example1.in and then run 
  Aaron example1.in
 
-AARON will first make the directory Cat1 then construct a directory tree mimicking that found in the TS library for this reaction:
+AARON will first make the directory Cat1, then construct a directory tree mimicking that found in the TS library for this reaction:
 <pre>
 R/
   ts2/
@@ -61,7 +61,7 @@ S/
 </pre> 
 AARON will then proceed through a prescribed series of 5 different steps to locate and characterize each TS structure, printing an updated status for each TS structure as it proceeds.
 
-For instance, here is the status update immediately after starting AARON:
+For instance, here is the status update shortly after starting AARON:
 <pre>
 Status for all jobs...(Fri Aug 10 07:36:27 2018)
 --------------------------------------------------------------------------------
@@ -81,7 +81,7 @@ Aaron will check status of all jobs after 300 seconds
 AARON lists running, pending, and finished jobs for each catalyst/ligand.
 (Currently, all four jobs are pending for 'step 1'.)
 
-Also reported is the number of 'attempts' that have been made for the current step.  Attempts refers to the number of times AARON has had to restart this particular step.
+Also reported is the number of 'attempts' that have been made for the current step. Attempts refers to the number of times AARON has had to restart this particular step.
 For later steps, AARON will also report the number of 'cycles'. 
 A new cycle is started any time AARON needs to return to a previous step in order to correct an erroneous geometry.
 
@@ -123,7 +123,7 @@ If any problems are detected with a job (an error in the output file, a structur
 
 In this way, AARON minimizes wasted CPU time, since problems with optimizations are detected and corrected within 5 minutes.
 
-After each 5 minute update, AARON will print relative and absolute energies, enthalpies, etc. for any completed optimizations to a '_thermo' file (e.g. example1_thermo.dat).
+After each 5 minute update, AARON will print relative and absolute energies, enthalpies, etc. for any completed optimizations to a 'input-file_thermo.dat' file (e.g. example1_thermo.dat).
 
 Once complete, AARON will automatically terminate:
 <pre>
@@ -178,7 +178,7 @@ ts2    -2515.733247 -2515.369098 -2515.453211 -2515.449337
 ts3    -2515.732815 -2515.368654 -2515.452449 -2515.448810
 </pre>
 
-The first table contains energies (E), 0K enthalpies (H), and free energies (computed both using the RRHO approximation and Grimme's quasi-RRHO approximation) relative to the lowest-lying TS structure (in this case R/TS2) all in kcal/mol.
+The first table contains energies (E), 0K enthalpies (H), and free energies (computed both using the RRHO approximation and Grimme's quasi-RRHO approximation with ''&omega;''<sub>0</sub>=100cm<sup>-1</sup>) relative to the lowest-lying TS structure (in this case R/TS2) all in kcal/mol.
 
 The predicted ee's based on a Boltzmann weighting of the energies, enthalpies, and free energies are listed at the top of this table.
 
@@ -202,8 +202,7 @@ AARON is designed to run continuously, so it is best to run AARON using screen o
 Furthermore, '''do not''' run any AARON job in a sub-directory of any other AARON job.
 
 ==Example 2: Higher-level single point energies==
-Often, one computes higher-level single point energies on geometries optimized at a lower level of theory.
-AARON can automatically do this.
+Aaron can automatically compute higher-level single point energies on geometries optimized at a lower level of theory.
 '''Note that currently AARON can only handle DFT methods, not any ab initio methods.'''
 The ability to compute ab initio single points using Gaussian as well as single points using Orca will be implemented soon.
 
@@ -216,16 +215,13 @@ basis=6-31G
 high_method=wb97xd
 high_basis=def2tzvp
 charge=1
-charge=1
-method=b97d
 denfit=true
-basis=6-31G
 &Ligands
 Cat1: 18=F 21=F
 &
 </pre>
 
-This input file is identical to Example 2, but we are now requesting wB97X-D/def2TZVP single point energies to be computed at the B97-D/6-31G geometries.
+This input file is identical to Example 2, but we are now requesting &omega;B97X-D/def2-TZVP single point energies to be computed for the B97-D/6-31G geometries.
 
 If you have already completed all optimizations from Example 3, you can easily add this request for higher-level single points.
 Simply modify the input file as above, '''delete .status''', then re-start AARON.
@@ -233,7 +229,7 @@ It is necessary to delete .status since AARON stores the status of each optimiza
 Because AARON will have already finished the originally requested computations, all geometries will be marked as 'completed' and it will ignore any request to run additional single point energies.
 By deleting .status, AARON will re-check all files and find that it still needs to run these single point energies.
 
-The resulting _thermo.dat file will contain the following:
+The resulting example1_thermo.dat file will contain the following:
 <pre>
 Available thermochemical data for Cat1 (T = 298 K):
 Cat1:
@@ -281,7 +277,7 @@ In the case of the enthalpies and free energies, these are computed as the elect
 ==Example 3: Multiple Ligands and Conformations==
 Next, let's add an additional catalyst to the input file from Example 1 above (we'll skip the higher-level single point energies).
 
-For Cat 2, we will replace atoms 18 and 21 of the catalyst with Ph groups.
+For Cat 2, we will replace atoms 18 and 21 of the catalyst with phenyl groups (named Ph in the [http://catalysttrends.org/AaronTools/substituents.php substituent library]).
 
 ===AARON Input File===
 <pre>
@@ -304,7 +300,7 @@ If computations are still needed to finish Cat1, AARON will also run these as us
 The status screen will show a list of finished, pending, etc. jobs for each catalyst.
 
 Unlike F, the new Ph substituents can adopt multiple conformations.
-AARON will perform a hierarchical search of the two rotamers of the two Ph groups.
+AARON will perform a hierarchical search of the two rotamers for each of the two Ph groups.
 As such, under each directory (e.g. Cat2/R/ts2) it will create sub-directories for four conformations (Cf1-4).
 Some of these conformers will not start until other conformations are completed, so the status screen will show a list of jobs that are awaiting other jobs to finish.
 
@@ -318,7 +314,7 @@ Repeated conformers:
 Once completed, the relative and absolute thermochemistry for each catalyst (Cat1 and Cat2) will be listed in example1_thermo.dat.
 
 The data for Cat1 will be the same as above.
-For Cat2, the only difference is that the relative energy table now also includes the 'effective' energy, enthalpy, and free energy for each transition state which has been Boltzmann-weighted over all unique conformations :
+For Cat2, the only difference is that the relative energy table now also includes the 'effective' energy, enthalpy, and free energy for each transition state which has been Boltzmann-weighted over all unique conformations:
 <pre>
 Available thermochemical data for Cat2 (T = 298 K):
 Cat2:
@@ -385,7 +381,7 @@ Finally, we can also use AARON to screen different a different catalysts as well
 
 We'll continue with the same reaction, but we'll replace the bipyridine-N,N'-dioxide found in the TS library with a biisoquinoline-N,N'-dioxide:
 
-[[https://github.com/QChASM/Aaron/blob/master/images/isoquinoline.JPG|width=400px]]
+[[https://github.com/QChASM/Aaron/blob/master/images/isoquinoline.png|width=540px]]
 
 We'll run both the unsubstituted case and that with atoms 14 and 17 replaced with F atoms
 
@@ -396,10 +392,7 @@ template=NN-dioxide_example
 method=b97d
 basis=6-31G
 charge=1
-charge=1
-method=b97d
 denfit=true
-basis=6-31G
 &Ligands
 Cat1: 18=F 21=F
 Cat2: 18=Ph 21=Ph
