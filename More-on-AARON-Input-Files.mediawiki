@@ -141,25 +141,34 @@ Sub3: 25=CF3
 The following can be set in the AARON input file:
 
 ==Gaussian options==
- method=[DFT functional used for Steps2-4]
- basis=[basis set used for Steps2-4]
- ecp=[ecp used for Steps2-4]
- high_method=[DFT functional used for single point energy (Step5)]
- high_basis=[basis set used for single point energy (Step5)]
- high_ecp=[ecp used for single point energy (Step5)]
- high_solvent=[solvent used for single point energy (Step5)]
- high_solvent_model=[solvent model used for single point energy (Step5)]
- low_method=[either DFT functional or semi-empirical method used for Step1]
- low_basis=[if low_method is a DFT functional, then you must specify the basis set used for Step1]
- temperature=[temperature in K]
- denfit=[true|false.  Controls whether 'denfit' option is invoked]
  charge=[integer value of charge]
  mult=[integer value of spin multiplicity]
+ 
+ low_method=[either DFT functional or semi-empirical method used for Step1]
+ method=[DFT functional used for Steps2-4]
+ high_method=[DFT functional used for single point energy (Step5)]
+ 
+ low_basis=[if low_method is a DFT functional, then you must specify the basis set used for Step1]
+ basis=[basis set used for Steps2-4]
+ ecp=[ecp used for Steps2-4]
+ high_basis=[basis set used for single point energy (Step5)]
+ high_ecp=[ecp used for single point energy (Step5)]
+ gen=[name of gen basis set]
+ 
+ temperature=[temperature in K]
+ 
+ denfit=[true|false.  Controls whether 'denfit' option is invoked]
+ 
  solvent_model=[pcm, smd, etc ; defaults to pcm if solvent is specified]
  solvent=[dichloromethane, water, etc]
+ high_solvent=[solvent used for single point energy (Step5)]
+ high_solvent_model=[solvent model used for single point energy (Step5)]
+ 
  grid=[integration grid keyword]
- gen=[name of gen basis set]
+ 
  emp_dispersion=[empirical dispersion keywords. e.g. emp_dispersion=GD3]
+ high_emp_dispersion=[empirical dispersion keywords for single point energy (Step5)]
+ 
  custom=[alias for custom defaults (case sensitive).  See above]
 
 ==Cluster Options== 
