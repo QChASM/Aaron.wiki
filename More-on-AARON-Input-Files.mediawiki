@@ -187,3 +187,4 @@ The following can be set in the AARON input file:
  multistep=[0|1. Whether the reaction is multistep or single-step. Default: 0//single step]  
  rmsd_cutoff=[real number. RMSD cutoff for deciding if a conformer is a duplicate. Default: 0.15]
  d_cutoff=[real number. Amount a constrained bond can change before reverting to a previous step. Default: 0.35] 
+ ignore_hbonds=[1|0. Ignore connectivity changes involving H and N, O, or F. Default: 1]
