@@ -7,7 +7,7 @@ The tutorials below will walk you through setting up AARON as well as routine ta
 
 Information on AaronTools and the corresponding Ligand and Substituent libraries is available [https://github.com/QChASM/AaronTools/wiki here]
 
-Information on the TS Template library is available [http://catalysttrends.org/Aaron/ts_library.php here]
+Information on the TS Template library is available [http://qchasm.wheelergroupresearch.com/Aaron/ts_library.php here]
 
 If you need help or have questions/comments about either AaronTools or AARON, please contact us at qchasm@uga.edu
 
