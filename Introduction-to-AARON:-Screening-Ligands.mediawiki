@@ -12,12 +12,12 @@ The lowest-lying TS structure (R/ts2) is shown below:
 
 [[https://github.com/QChASM/Aaron/blob/master/images/Allylation_RTS2.png|width=540px]]
 
-The other three structures in this library can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
+The other three structures in this library can be viewed [http://qchasm.wheelergroupresearch.com/Aaron/ts_library.php?Reaction=Allylation&Template=NN-dioxide_example here]
 
 ==Example 1: Making substitutions on an existing ligand==
 First, let's consider the case screening a substituted version of the ligand/catalyst found in the TS library.  
 
-We'll make predictions for a substituted bipyridine-N,N'-dioxide in which we've replaced hydrogen atoms 18 and 21 of the ligand with fluorine (named F in the [http://catalysttrends.org/AaronTools/substituents.php substituent library]).
+We'll make predictions for a substituted bipyridine-N,N'-dioxide in which we've replaced hydrogen atoms 18 and 21 of the ligand with fluorine (named F in the [http://qchasm.wheelergroupresearch.com/AaronTools/substituents.php substituent library]).
 
 '''Note:''' When specifying the substitution of ligand atoms, the numbers are the atom numbers for the '''ligand only!''' 
 (e.g. 'L18' and 'L21' in the image above). 
@@ -277,7 +277,7 @@ In the case of the enthalpies and free energies, these are computed as the elect
 ==Example 3: Multiple Ligands and Conformations==
 Next, let's add an additional catalyst to the input file from Example 1 above (we'll skip the higher-level single point energies).
 
-For Cat 2, we will replace atoms 18 and 21 of the catalyst with phenyl groups (named Ph in the [http://catalysttrends.org/AaronTools/substituents.php substituent library]).
+For Cat 2, we will replace atoms 18 and 21 of the catalyst with phenyl groups (named Ph in the [http://qchasm.wheelergroupresearch.com/AaronTools/substituents.php substituent library]).
 
 ===AARON Input File===
 <pre>
