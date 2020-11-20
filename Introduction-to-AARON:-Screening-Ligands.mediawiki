@@ -1,7 +1,7 @@
 =Overview=
 The simplest and most common way to use AARON is to predict stereoselectivities for different catalysts/ligands for a given reaction.
 
-This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each example, we'll use an existing TS library (see the current structures available in the [http://catalysttrends.org/Aaron/ts_library.php TS Library]). See [[Building a TS Library]] for instructions on building your own TS library.
+This could be substituted analogs of a single ligand or different ligand scaffolds, or both.  We'll cover each of these uses below.  For each example, we'll use an existing TS library (see the current structures available in the [http://qchasm.wheelergroupresearch.com/Aaron/ts_library.php TS Library]). See [[Building a TS Library]] for instructions on building your own TS library.
 
 In particular, we'll use a simplified version of an bipyridine-N,N'-dioxide catalyzed allylation of benzaldehyde.
 This is a simple reaction with a single, well-defined elementary step that is stereocontrolling.
