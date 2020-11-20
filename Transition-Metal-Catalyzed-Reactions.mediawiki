@@ -4,7 +4,7 @@ The only difference is that you need to include additional keywords to define th
 
 Below is an example AARON input file for an Ir-catalyzed C-H functionalization. There are two TS structures (ts2 and ts3) corresponding to the activation of two different C-H bonds.
 
-TS structures can be viewed [http://catalysttrends.org/Aaron/ts_library.php?Reaction=Indole_CH_functionalization&Template=CH3 here].
+TS structures can be viewed [http://qchasm.wheelergroupresearch.com/Aaron/ts_library.php?Reaction=Indole_CH_functionalization&Template=CH3 here].
 
 The input file below requests that these two TS structures be optimized for a substrate in which atom 25 (the carbon of the methyl group on acetate) be replaced by CF3. Atom numbering is shown below:
 
