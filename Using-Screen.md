@@ -14,9 +14,12 @@ You would then run AARON within this screen:
 You can then 'detach' this screen with <kbd>ctrl</kbd> (or <kbd>cmd</kbd>) + <kbd>A</kbd> + <kbd>D</kbd>. This screen be be reattached via <code>screen -r NAME</code>. Once AARON is finished, simply 'exit' the screen.
 
 Typically, you would launch one screen for each AARON job running:
-<pre>screen -S Example1
-Aaron Exmaple1.in
+
+<pre>
+>$ screen -S Example1
+>$ Aaron Exmaple1.in
 <kbd>ctrl</kbd> + <kbd>A</kbd> + <kbd>D</kbd>
-screen -S Example2
-Aaron Exmaple2.in
-...</pre>
+>$ screen -S Example2
+>$ Aaron Exmaple2.in
+...
+</pre>
